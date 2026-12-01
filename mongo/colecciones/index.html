@@ -1,0 +1,1661 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://asalvadorc.github.io/AD_NoSQL_/mongo/colecciones/">
+      
+      
+        <link rel="prev" href="../Ejercicio/">
+      
+      
+        <link rel="next" href="../Ejercicio2/">
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>🔹Colecciones - AD - Accés a Dades - BD NoSQL</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../css/tablas.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#colecciones" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="AD - Accés a Dades - BD NoSQL" class="md-header__button md-logo" aria-label="AD - Accés a Dades - BD NoSQL" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AD - Accés a Dades - BD NoSQL
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              🔹Colecciones
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Compartir" aria-label="Compartir" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  🏠 Inicio
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../Introduccion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  T7. MongoDB
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spring-mongo/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  T8. Componentes con Spring y MongoDB
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AD - Accés a Dades - BD NoSQL" class="md-nav__button md-logo" aria-label="AD - Accés a Dades - BD NoSQL" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    AD - Accés a Dades - BD NoSQL
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    🏠 Inicio
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            🏠 Inicio
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RA_CE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹RA y CE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Guia_estudio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Guía de estudio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    T7. MongoDB
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            T7. MongoDB
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Bases de datos documentales
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Mongo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Modelo documental
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹JSON y BSON
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Instalación
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comandos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Comandos
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conexion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Desde Kotlin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Ejercicio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    📝Ejercicio obligatorio 1
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    🔹Colecciones
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Colecciones
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#relaciones-en-mongodb" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔹 Relaciones en MongoDB
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔹 Relaciones en MongoDB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lookup-anidado" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔹 $lookup anidado
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-operador-unwind" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔹El operador $unwind
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desde-kotlin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Desde Kotlin
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Desde Kotlin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cargar-las-colecciones-y-consultar-los-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cargar las colecciones y consultar los resultados
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Ejercicio2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    📝Ejercicio obligatorio 2
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spring-mongo/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    T8. Componentes con Spring y MongoDB
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            T8. Componentes con Spring y MongoDB
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spring-mongo/entorno/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Conexión y modelo documental
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spring-mongo/consultas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Repositorios, consultas y agregaciones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spring-mongo/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Servicios y API REST
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spring-mongo/proyecto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    📝 Proyecto final
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#relaciones-en-mongodb" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔹 Relaciones en MongoDB
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔹 Relaciones en MongoDB">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lookup-anidado" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔹 $lookup anidado
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#el-operador-unwind" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔹El operador $unwind
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desde-kotlin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Desde Kotlin
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Desde Kotlin">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cargar-las-colecciones-y-consultar-los-resultados" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cargar las colecciones y consultar los resultados
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="colecciones">🔹Colecciones<a class="headerlink" href="#colecciones" title="Permanent link">&para;</a></h1>
+<p>En los ejemplos vistos hasta ahora hemos trabajado con una única colección formada por varios documentos.</p>
+<p>En bases de datos NoSQL, como MongoDB, es habitual trabajar con varias colecciones para organizar los datos de forma lógica. Aunque NoSQL no soporta joins como SQL, existen estrategias para relacionar colecciones:</p>
+<p>1️⃣ <strong>Referencias</strong>:</p>
+<p>En este enfoque, los documentos <strong>almacenan solo referencias (IDs) de documentos en otras colecciones</strong>.<br />
+Se usa cuando los datos son reutilizados en múltiples documentos o crecen mucho en tamaño.  </p>
+<p><strong><u>Ejemplo</u>:</strong> Cliente y Pedidos en colecciones separadas con referencia </p>
+<p><strong>Colección <code>clientes</code></strong></p>
+<div class="language-text highlight"><pre><span></span><code>{
+  "_id": 1,
+  "nombre": "Juan",
+  "email": "juan@email.com",
+}
+</code></pre></div>
+<p><strong>Colección <code>pedidos</code></strong></p>
+<p>En cada pedido guardamos en el campo <strong>cliente_id</strong> del cliente.</p>
+<div class="language-text highlight"><pre><span></span><code>[
+  { "_id": 101, "cliente_id": 1, "producto": "Laptop", "total": 1200 }, 
+  { "_id": 102, "cliente_id": 1, "producto": "Mouse", "total": 25 }
+]
+</code></pre></div>
+<p>2️⃣ <strong>Embebido</strong>:</p>
+<p>Este enfoque <strong>anida los datos relacionados dentro del mismo documento</strong>.<br />
+Se usa cuando los datos relacionados se consultan frecuentemente juntos y no crecen demasiado en tamaño.</p>
+<p><strong><u>Ejemplo</u>:</strong> Cliente con sus Pedidos embebidos</p>
+<div class="language-text highlight"><pre><span></span><code>{
+  "_id": 1,
+  "nombre": "Juan",
+  "email": "juan@email.com",
+  "pedidos": [
+    { "producto": "Laptop", "total": 1200 },
+    { "producto": "Mouse", "total": 25 }
+  ]
+}
+</code></pre></div>
+<h2 id="relaciones-en-mongodb">🔹 Relaciones en MongoDB<a class="headerlink" href="#relaciones-en-mongodb" title="Permanent link">&para;</a></h2>
+<p>Aunque <strong>MongoDB</strong> no es relacional, <strong>$lookup</strong> permite combinar datos como si fuera una base de datos relacional (tipo SQL), pero usando su sistema de agregación.</p>
+<p>El operador <strong>$lookup</strong> se utiliza en MongoDB para realizar un <strong>join</strong> entre dos colecciones, es decir, para relacionar documentos de diferentes colecciones usando un campo común.</p>
+<p>Es útil cuando seguimos un enfoque de <strong>referencias</strong>, donde almacenamos solo el <strong>ObjectId</strong> en lugar de los documentos embebidos.</p>
+<div class="admonition note">
+<p class="admonition-title">Sintaxis</p>
+</div>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>    {   
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>        $lookup: {       
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>        from: &lt;collection_to_join&gt;,     
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>        localField: &lt;field_from_the_input_documents&gt;,       
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        foreignField: &lt;field_from_collection&gt;,
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        as: &lt;output_array_field&gt;     
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        }
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    }
+</span></code></pre></div>
+<strong><u>Ejemplo 1</u>:</strong> Relacionar la coleción Clientes con sus Pedidos</p>
+<ul>
+<li>
+<p><strong>Colección <code>clientes</code></strong>  </p>
+<div class="language-text highlight"><pre><span></span><code>[
+  { "_id": 1, "nombre": "Carlos", "email": "carlos@example.com" },
+  { "_id": 2, "nombre": "Ana", "email": "ana@example.com" }
+]
+</code></pre></div>
+</li>
+<li>
+<p><strong>Colección <code>pedidos</code></strong></p>
+<div class="language-text highlight"><pre><span></span><code>[
+  { "_id": 101, "cliente_id": 1, "producto": "Laptop", "precio": 1200 },
+  { "_id": 102, "cliente_id": 1, "producto": "Mouse", "precio": 50 },
+  { "_id": 103, "cliente_id": 2, "producto": "Teclado", "precio": 80 }
+]
+</code></pre></div>
+</li>
+<li>
+<p><strong>Consulta</strong> con <strong><code>$lookup</code></strong> para unir clientes con sus pedidos</p>
+<div class="language-text highlight"><pre><span></span><code>db.clientes.aggregate([
+  {
+    "$lookup": {
+      "from": "pedidos",         // Colección a unir
+      "localField": "_id",       // Campo en la colección actual (clientes)
+      "foreignField": "cliente_id", // Campo en la otra colección (pedidos)
+      "as": "pedidos"            // Nombre del campo de salida con los pedidos
+    }
+  }
+])
+</code></pre></div>
+</li>
+<li>
+<p><strong>Resultado</strong> esperado</p>
+<div class="language-text highlight"><pre><span></span><code>[
+  {
+    "_id": 1,
+    "nombre": "Carlos",
+    "email": "carlos@example.com",
+    "pedidos": [
+      { "_id": 101, "cliente_id": 1, "producto": "Laptop", "precio": 1200 },
+      { "_id": 102, "cliente_id": 1, "producto": "Mouse", "precio": 50 }
+    ]
+  },
+  {
+    "_id": 2,
+    "nombre": "Ana",
+    "email": "ana@example.com",
+    "pedidos": [
+      { "_id": 103, "cliente_id": 2, "producto": "Teclado", "precio": 80 }
+    ]
+  }
+]
+</code></pre></div>
+</li>
+</ul>
+<p><strong><u>Ejemplo 2</u></strong>: Realcionar la colección autores con sus libros.</p>
+<div class="language-text highlight"><pre><span></span><code>    // Colecciones
+  db.createCollection("authors");
+  db.createCollection("books");
+
+  // 1) Insertar autor con _id(string)
+  db.authors.insertOne({
+    _id: "diego",            
+    name: "Diego Cortés",
+    email: "dcortes@example.com",
+    age: 25
+  });
+
+  // 2) Insertar libros referenciando el _id del autor
+  db.books.insertMany([
+    {
+      _id: "book-philosopher-stone",
+      name: "Philosopher's Stone",
+      author_id: "diego"     // ← referencia
+    },
+    {
+      _id: "book-secret-programming",
+      name: "Secret of programming",
+      author_id: "diego"     // ← referencia
+    }
+  ]);
+
+  // 3) JOIN con $lookup (authors → books)
+  db.getCollection("authors").aggregate([
+    {
+      $lookup: {
+        from: "books",
+        localField: "_id",       // "diego"
+        foreignField: "author_id",
+        as: "books"
+      }
+    }
+  ]);
+</code></pre></div>
+<ul>
+<li><strong>Resultado</strong> esperado<div class="language-text highlight"><pre><span></span><code>[
+  {
+    _id: 'diego',
+    name: 'Diego Cortés',
+    email: 'dcortes@example.com',
+    age: 25,
+    books: [
+      {
+        _id: 'book-philosopher-stone',
+        name: "Philosopher's Stone",
+        author_id: 'diego'
+      },
+      {
+        _id: 'book-secret-programming',
+        name: 'Secret of programming',
+        author_id: 'diego'
+      }
+    ]
+  }
+]
+</code></pre></div>
+</li>
+</ul>
+<h3 id="lookup-anidado">🔹 $lookup anidado<a class="headerlink" href="#lookup-anidado" title="Permanent link">&para;</a></h3>
+<p>Siguiendo con el ejemplo de clientes y sus pedidos, si cada pedido tiene detalles en una tercera colección <strong>detalles_pedido</strong>, podemos anidar otro $lookup:</p>
+<p><strong><u>Ejemplo</u>:</strong> Relacionar clientes con pedidos y detalles_pedido</p>
+<ul>
+<li>
+<p><strong>Colección <code>clientes</code></strong></p>
+<div class="language-text highlight"><pre><span></span><code>[
+  { "_id": 1, "nombre": "Carlos", "email": "carlos@example.com" },
+  { "_id": 2, "nombre": "Ana", "email": "ana@example.com" }
+]
+</code></pre></div>
+</li>
+<li>
+<p><strong>Colección <code>pedidos</code></strong></p>
+<div class="language-text highlight"><pre><span></span><code>[
+  { "_id": 101, "cliente_id": 1, "producto": "Laptop", "precio": 1200 },
+  { "_id": 102, "cliente_id": 1, "producto": "Mouse", "precio": 50 },
+  { "_id": 103, "cliente_id": 2, "producto": "Teclado", "precio": 80 }
+]
+</code></pre></div>
+</li>
+<li>
+<p><strong>Colección <code>detalles_pedido</code></strong></p>
+<div class="language-text highlight"><pre><span></span><code>[
+  { "_id": 201, "pedido_id": 101, "cantidad": 1, "garantia": "2 años" },
+  { "_id": 202, "pedido_id": 102, "cantidad": 2, "garantia": "1 año" },
+  { "_id": 203, "pedido_id": 103, "cantidad": 1, "garantia": "3 años" }
+]
+</code></pre></div>
+</li>
+<li>
+<p>Consulta con <strong><code>$lookup</code> anidado</strong> </p>
+</li>
+</ul>
+<p>La idea es obtener una lista de clientes con sus pedidos, y dentro de cada pedido, los detalles de ese pedido.</p>
+<div class="language-text highlight"><pre><span></span><code>      db.clientes.aggregate([
+      {
+        "$lookup": {
+          "from": "pedidos",
+          "localField": "_id",
+          "foreignField": "cliente_id",
+          "as": "pedidos"
+        }
+      },
+      {
+        "$unwind": "$pedidos"  // Descompone el array de pedidos
+      },
+      {
+        "$lookup": {
+          "from": "detalles_pedido",
+          "localField": "pedidos._id",
+          "foreignField": "pedido_id",
+          "as": "pedidos.detalles"
+        }
+      },
+      {
+        "$group": {
+          "_id": "$_id",
+          "nombre": { "$first": "$nombre" },
+          "email": { "$first": "$email" },
+          "pedidos": { "$push": "$pedidos" }
+        }
+      }
+    ])
+</code></pre></div>
+<ul>
+<li><strong>Resultado</strong> esperado<div class="language-text highlight"><pre><span></span><code>[
+  {
+    "_id": 1,
+    "nombre": "Carlos",
+    "email": "carlos@example.com",
+    "pedidos": [
+      {
+        "_id": 101,
+        "cliente_id": 1,
+        "producto": "Laptop",
+        "precio": 1200,
+        "detalles": [
+          { "_id": 201, "pedido_id": 101, "cantidad": 1, "garantia": "2 años" }
+        ]
+      },
+      {
+        "_id": 102,
+        "cliente_id": 1,
+        "producto": "Mouse",
+        "precio": 50,
+        "detalles": [
+          { "_id": 202, "pedido_id": 102, "cantidad": 2, "garantia": "1 año" }
+        ]
+      }
+    ]
+  },
+  {
+    "_id": 2,
+    "nombre": "Ana",
+    "email": "ana@example.com",
+    "pedidos": [
+      {
+        "_id": 103,
+        "cliente_id": 2,
+        "producto": "Teclado",
+        "precio": 80,
+        "detalles": [
+          { "_id": 203, "pedido_id": 103, "cantidad": 1, "garantia": "3 años" }
+        ]
+      }
+    ]
+  }
+]
+</code></pre></div>
+</li>
+</ul>
+<hr />
+<p>🎯 <strong>Explicación del Pipeline</strong></p>
+<ul>
+<li>$lookup (clientes → pedidos): Une los pedidos a cada cliente.</li>
+<li>$unwind (pedidos): Descompone la lista de pedidos para poder hacer otro $lookup.</li>
+<li>$lookup (pedidos → detalles_pedido): Une los detalles a cada pedido.</li>
+<li>$group: Vuelve a agrupar los datos para reconstruir la estructura.</li>
+</ul>
+<h3 id="el-operador-unwind">🔹El operador <code>$unwind</code><a class="headerlink" href="#el-operador-unwind" title="Permanent link">&para;</a></h3>
+<p>El operador <strong>$unwind</strong> en MongoDB descompone un array dentro de un documento en múltiples documentos, cada uno con un solo elemento del array.</p>
+<p>Es especialmente útil cuando trabajamos con <strong>$lookup</strong>, porque las consultas de agregación en MongoDB manejan arrays, y a veces es necesario convertirlos en documentos individuales para hacer más joins o transformaciones.</p>
+<p><strong>¿Cuándo se usa $unwind?</strong>  </p>
+<p>✔ Cuando necesitas descomponer arrays en documentos individuales.<br />
+  ✔ Para hacer joins en múltiples niveles (como unir detalles_pedido a cada pedido).<br />
+  ✔ Para hacer cálculos en elementos individuales de un array, como contar cuántos productos ha comprado un cliente.</p>
+<div class="admonition note">
+<p class="admonition-title">Ejemplo sin $unwind</p>
+<div class="language-text highlight"><pre><span></span><code>  db.clientes.aggregate([
+    {
+      "$lookup": {
+        "from": "pedidos",
+        "localField": "_id",
+        "foreignField": "cliente_id",
+        "as": "pedidos"
+      }
+    }
+  ])
+</code></pre></div>
+<p><strong>Resultado</strong></p>
+<div class="language-text highlight"><pre><span></span><code>    [
+      {
+        "_id": 1,
+        "nombre": "Carlos",
+        "pedidos": [
+          { "_id": 101, "cliente_id": 1, "producto": "Laptop", "precio": 1200 },
+          { "_id": 102, "cliente_id": 1, "producto": "Mouse", "precio": 50 }
+        ]
+      },
+      {
+        "_id": 2,
+        "nombre": "Ana",
+        "pedidos": [
+          { "_id": 103, "cliente_id": 2, "producto": "Teclado", "precio": 80 }
+        ]
+      }
+    ]
+</code></pre></div>
+</div>
+<p>Cada cliente tiene un array con sus pedidos. <code>$lookup</code> puede comparar los elementos de un campo local de tipo array con un campo escalar. En este ejemplo usamos <code>$unwind</code> para obtener un documento por pedido y asociar sus detalles por separado. <a href="https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/#use--lookup-with-an-array">Uso de arrays con $lookup</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Ejemplo con $unwind</p>
+<div class="language-text highlight"><pre><span></span><code>  db.clientes.aggregate([
+    {
+      "$lookup": {
+        "from": "pedidos",
+        "localField": "_id",
+        "foreignField": "cliente_id",
+        "as": "pedidos"
+      }
+    },
+    {
+      "$unwind": "$pedidos"
+    }
+  ])
+</code></pre></div>
+<p><strong>Resultado</strong></p>
+<div class="language-text highlight"><pre><span></span><code>    [
+      {
+        "_id": 1,
+        "nombre": "Carlos",
+        "pedidos": { "_id": 101, "cliente_id": 1, "producto": "Laptop", "precio": 1200 }
+      },
+      {
+        "_id": 1,
+        "nombre": "Carlos",
+        "pedidos": { "_id": 102, "cliente_id": 1, "producto": "Mouse", "precio": 50 }
+      },
+      {
+        "_id": 2,
+        "nombre": "Ana",
+        "pedidos": { "_id": 103, "cliente_id": 2, "producto": "Teclado", "precio": 80 }
+      }
+    ]
+</code></pre></div>
+</div>
+<p>Ahora, cada cliente tiene múltiples documentos, uno por cada pedido, lo que permite realizar otro $lookup con detalles_pedido.</p>
+<hr />
+<h2 id="desde-kotlin">Desde Kotlin<a class="headerlink" href="#desde-kotlin" title="Permanent link">&para;</a></h2>
+<p>Reutiliza el proyecto y la dependencia del <a href="../conexion/">driver oficial síncrono de Kotlin</a>. Aquí trabajaremos con una base de datos para las prácticas llamada <code>musica_kotlin</code> y cuatro colecciones relacionadas por identificadores de texto.</p>
+<table>
+<thead>
+<tr>
+<th>Colección</th>
+<th>Fichero</th>
+<th>Referencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>estilo</code></td>
+<td><a href="../musica/estilo.json">estilo.json</a></td>
+<td>Catálogo de estilos.</td>
+</tr>
+<tr>
+<td><code>grupos</code></td>
+<td><a href="../musica/grupos.json">grupos.json</a></td>
+<td><code>estilo_id</code> apunta a <code>estilo._id</code>.</td>
+</tr>
+<tr>
+<td><code>album</code></td>
+<td><a href="../musica/album.json">album.json</a></td>
+<td><code>grupo_id</code> apunta a <code>grupos._id</code>.</td>
+</tr>
+<tr>
+<td><code>canciones</code></td>
+<td><a href="../musica/canciones.json">canciones.json</a></td>
+<td><code>album_id</code> apunta a <code>album._id</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Guarda los cuatro ficheros en <code>src/main/resources/musica</code>. Este ejemplo carga los documentos por <code>_id</code> y usa <code>$setOnInsert</code> para conservar los que ya existen. El nombre del fichero coincide con el de la colección.</p>
+<h3 id="cargar-las-colecciones-y-consultar-los-resultados">Cargar las colecciones y consultar los resultados<a class="headerlink" href="#cargar-las-colecciones-y-consultar-los-resultados" title="Permanent link">&para;</a></h3>
+<p>Crea un programa de consola con el siguiente código. El primer pipeline agrupa canciones por álbum. El segundo reúne canciones, álbumes y grupos. Como ambos resultados tienen una estructura distinta a la de un documento de <code>canciones</code>, los representamos con dos clases de datos específicas.</p>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">import</span><span class="w"> </span><span class="nn">com.mongodb.client.model.Filters.eq</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">import</span><span class="w"> </span><span class="nn">com.mongodb.client.model.UpdateOptions</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">import</span><span class="w"> </span><span class="nn">com.mongodb.kotlin.client.MongoClient</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">import</span><span class="w"> </span><span class="nn">org.bson.Document</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">TotalAlbum</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">albumId</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">canciones</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">duracionTotal</span><span class="p">:</span><span class="w"> </span><span class="kt">Int</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="kd">data</span><span class="w"> </span><span class="kd">class</span><span class="w"> </span><span class="nc">CancionConGrupo</span><span class="p">(</span><span class="kd">val</span><span class="w"> </span><span class="nv">cancion</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">album</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kd">val</span><span class="w"> </span><span class="nv">grupo</span><span class="p">:</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="kd">fun</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="kd">val</span><span class="w"> </span><span class="nv">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">getenv</span><span class="p">(</span><span class="s">"MONGODB_URI"</span><span class="p">)</span><span class="w"> </span><span class="o">?:</span><span class="w"> </span><span class="s">"mongodb://127.0.0.1:27017"</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">    </span><span class="n">MongoClient</span><span class="p">.</span><span class="na">create</span><span class="p">(</span><span class="n">uri</span><span class="p">).</span><span class="na">use</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cliente</span><span class="w"> </span><span class="o">-&gt;</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">bd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cliente</span><span class="p">.</span><span class="na">getDatabase</span><span class="p">(</span><span class="s">"musica_kotlin"</span><span class="p">)</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">nombre</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"estilo"</span><span class="p">,</span><span class="w"> </span><span class="s">"grupos"</span><span class="p">,</span><span class="w"> </span><span class="s">"album"</span><span class="p">,</span><span class="w"> </span><span class="s">"canciones"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">ruta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"/musica/</span><span class="si">$</span><span class="n">nombre</span><span class="s">.json"</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">recurso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">checkNotNull</span><span class="p">(</span><span class="kd">object</span><span class="w"> </span><span class="p">{}.</span><span class="na">javaClass</span><span class="p">.</span><span class="na">getResourceAsStream</span><span class="p">(</span><span class="n">ruta</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="w">                </span><span class="s">"Falta el recurso </span><span class="si">$</span><span class="n">ruta</span><span class="s">"</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">recurso</span><span class="p">.</span><span class="na">bufferedReader</span><span class="p">(</span><span class="n">Charsets</span><span class="p">.</span><span class="na">UTF_8</span><span class="p">).</span><span class="na">use</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">readText</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">documentos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Document</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"""{"datos": </span><span class="si">$</span><span class="n">json</span><span class="s">}"""</span><span class="p">)</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a><span class="w">                </span><span class="p">.</span><span class="na">getList</span><span class="p">(</span><span class="s">"datos"</span><span class="p">,</span><span class="w"> </span><span class="n">Document</span><span class="o">::</span><span class="n">class</span><span class="p">.</span><span class="na">java</span><span class="p">)</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">            </span><span class="kd">val</span><span class="w"> </span><span class="nv">coleccion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bd</span><span class="p">.</span><span class="na">getCollection</span><span class="o">&lt;</span><span class="n">Document</span><span class="o">&gt;</span><span class="p">(</span><span class="n">nombre</span><span class="p">)</span>
+</span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>
+</span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">documento</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">documentos</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">                </span><span class="n">coleccion</span><span class="p">.</span><span class="na">updateOne</span><span class="p">(</span>
+</span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">                    </span><span class="n">eq</span><span class="p">(</span><span class="s">"_id"</span><span class="p">,</span><span class="w"> </span><span class="n">documento</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"_id"</span><span class="p">)),</span>
+</span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">                    </span><span class="n">Document</span><span class="p">(</span><span class="s">"\</span><span class="si">$</span><span class="n">setOnInsert</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">documento</span><span class="p">),</span>
+</span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">                    </span><span class="n">UpdateOptions</span><span class="p">().</span><span class="na">upsert</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+</span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30" href="#__codelineno-1-30"></a><span class="w">                </span><span class="p">)</span>
+</span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">canciones</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bd</span><span class="p">.</span><span class="na">getCollection</span><span class="o">&lt;</span><span class="n">Document</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"canciones"</span><span class="p">)</span>
+</span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>
+</span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">totalesPorAlbum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+</span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="w">            </span><span class="n">Document</span><span class="p">(</span><span class="s">"\</span><span class="si">$</span><span class="n">group</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">Document</span><span class="p">(</span><span class="s">"_id"</span><span class="p">,</span><span class="w"> </span><span class="s">"\</span><span class="si">$</span><span class="n">album_id</span><span class="s">"</span><span class="p">)</span>
+</span><span id="__span-1-38"><a id="__codelineno-1-38" name="__codelineno-1-38" href="#__codelineno-1-38"></a><span class="w">                </span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">"canciones"</span><span class="p">,</span><span class="w"> </span><span class="n">Document</span><span class="p">(</span><span class="s">"\</span><span class="si">$</span><span class="n">sum</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+</span><span id="__span-1-39"><a id="__codelineno-1-39" name="__codelineno-1-39" href="#__codelineno-1-39"></a><span class="w">                </span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">"duracionTotal"</span><span class="p">,</span><span class="w"> </span><span class="n">Document</span><span class="p">(</span><span class="s">"\</span><span class="si">$</span><span class="n">sum</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="s">"\</span><span class="si">$</span><span class="n">duracion</span><span class="s">"</span><span class="p">))),</span>
+</span><span id="__span-1-40"><a id="__codelineno-1-40" name="__codelineno-1-40" href="#__codelineno-1-40"></a><span class="w">            </span><span class="n">Document</span><span class="p">(</span><span class="s">"\</span><span class="si">$</span><span class="n">sort</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">Document</span><span class="p">(</span><span class="s">"_id"</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+</span><span id="__span-1-41"><a id="__codelineno-1-41" name="__codelineno-1-41" href="#__codelineno-1-41"></a><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-1-42"><a id="__codelineno-1-42" name="__codelineno-1-42" href="#__codelineno-1-42"></a><span class="w">        </span><span class="n">canciones</span><span class="p">.</span><span class="na">aggregate</span><span class="o">&lt;</span><span class="n">Document</span><span class="o">&gt;</span><span class="p">(</span><span class="n">totalesPorAlbum</span><span class="p">)</span>
+</span><span id="__span-1-43"><a id="__codelineno-1-43" name="__codelineno-1-43" href="#__codelineno-1-43"></a><span class="w">            </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">TotalAlbum</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"_id"</span><span class="p">),</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">getInteger</span><span class="p">(</span><span class="s">"canciones"</span><span class="p">),</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">getInteger</span><span class="p">(</span><span class="s">"duracionTotal"</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-44"><a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="w">            </span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-45"><a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a>
+</span><span id="__span-1-46"><a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="w">        </span><span class="kd">val</span><span class="w"> </span><span class="nv">cancionesConGrupo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
+</span><span id="__span-1-47"><a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a><span class="w">            </span><span class="n">Document</span><span class="p">(</span><span class="s">"\</span><span class="si">$</span><span class="n">lookup</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">Document</span><span class="p">(</span><span class="s">"from"</span><span class="p">,</span><span class="w"> </span><span class="s">"album"</span><span class="p">)</span>
+</span><span id="__span-1-48"><a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="w">                </span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">"localField"</span><span class="p">,</span><span class="w"> </span><span class="s">"album_id"</span><span class="p">)</span>
+</span><span id="__span-1-49"><a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="w">                </span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">"foreignField"</span><span class="p">,</span><span class="w"> </span><span class="s">"_id"</span><span class="p">)</span>
+</span><span id="__span-1-50"><a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a><span class="w">                </span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">"as"</span><span class="p">,</span><span class="w"> </span><span class="s">"album"</span><span class="p">)),</span>
+</span><span id="__span-1-51"><a id="__codelineno-1-51" name="__codelineno-1-51" href="#__codelineno-1-51"></a><span class="w">            </span><span class="n">Document</span><span class="p">(</span><span class="s">"\</span><span class="si">$</span><span class="n">unwind</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="s">"\</span><span class="si">$</span><span class="n">album</span><span class="s">"</span><span class="p">),</span>
+</span><span id="__span-1-52"><a id="__codelineno-1-52" name="__codelineno-1-52" href="#__codelineno-1-52"></a><span class="w">            </span><span class="n">Document</span><span class="p">(</span><span class="s">"\</span><span class="si">$</span><span class="n">lookup</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">Document</span><span class="p">(</span><span class="s">"from"</span><span class="p">,</span><span class="w"> </span><span class="s">"grupos"</span><span class="p">)</span>
+</span><span id="__span-1-53"><a id="__codelineno-1-53" name="__codelineno-1-53" href="#__codelineno-1-53"></a><span class="w">                </span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">"localField"</span><span class="p">,</span><span class="w"> </span><span class="s">"album.grupo_id"</span><span class="p">)</span>
+</span><span id="__span-1-54"><a id="__codelineno-1-54" name="__codelineno-1-54" href="#__codelineno-1-54"></a><span class="w">                </span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">"foreignField"</span><span class="p">,</span><span class="w"> </span><span class="s">"_id"</span><span class="p">)</span>
+</span><span id="__span-1-55"><a id="__codelineno-1-55" name="__codelineno-1-55" href="#__codelineno-1-55"></a><span class="w">                </span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">"as"</span><span class="p">,</span><span class="w"> </span><span class="s">"grupo"</span><span class="p">)),</span>
+</span><span id="__span-1-56"><a id="__codelineno-1-56" name="__codelineno-1-56" href="#__codelineno-1-56"></a><span class="w">            </span><span class="n">Document</span><span class="p">(</span><span class="s">"\</span><span class="si">$</span><span class="n">unwind</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="s">"\</span><span class="si">$</span><span class="n">grupo</span><span class="s">"</span><span class="p">),</span>
+</span><span id="__span-1-57"><a id="__codelineno-1-57" name="__codelineno-1-57" href="#__codelineno-1-57"></a><span class="w">            </span><span class="n">Document</span><span class="p">(</span><span class="s">"\</span><span class="si">$</span><span class="n">project</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">Document</span><span class="p">(</span><span class="s">"_id"</span><span class="p">,</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+</span><span id="__span-1-58"><a id="__codelineno-1-58" name="__codelineno-1-58" href="#__codelineno-1-58"></a><span class="w">                </span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">"cancion"</span><span class="p">,</span><span class="w"> </span><span class="s">"\</span><span class="si">$</span><span class="n">nombre</span><span class="s">"</span><span class="p">)</span>
+</span><span id="__span-1-59"><a id="__codelineno-1-59" name="__codelineno-1-59" href="#__codelineno-1-59"></a><span class="w">                </span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">"album"</span><span class="p">,</span><span class="w"> </span><span class="s">"\</span><span class="si">$</span><span class="n">album</span><span class="s">.nombre"</span><span class="p">)</span>
+</span><span id="__span-1-60"><a id="__codelineno-1-60" name="__codelineno-1-60" href="#__codelineno-1-60"></a><span class="w">                </span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="s">"grupo"</span><span class="p">,</span><span class="w"> </span><span class="s">"\</span><span class="si">$</span><span class="n">grupo</span><span class="s">.nombre"</span><span class="p">)),</span>
+</span><span id="__span-1-61"><a id="__codelineno-1-61" name="__codelineno-1-61" href="#__codelineno-1-61"></a><span class="w">            </span><span class="n">Document</span><span class="p">(</span><span class="s">"\</span><span class="si">$</span><span class="n">sort</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">Document</span><span class="p">(</span><span class="s">"cancion"</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+</span><span id="__span-1-62"><a id="__codelineno-1-62" name="__codelineno-1-62" href="#__codelineno-1-62"></a><span class="w">        </span><span class="p">)</span>
+</span><span id="__span-1-63"><a id="__codelineno-1-63" name="__codelineno-1-63" href="#__codelineno-1-63"></a><span class="w">        </span><span class="n">canciones</span><span class="p">.</span><span class="na">aggregate</span><span class="o">&lt;</span><span class="n">Document</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cancionesConGrupo</span><span class="p">)</span>
+</span><span id="__span-1-64"><a id="__codelineno-1-64" name="__codelineno-1-64" href="#__codelineno-1-64"></a><span class="w">            </span><span class="p">.</span><span class="na">map</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">CancionConGrupo</span><span class="p">(</span><span class="nb">it</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"cancion"</span><span class="p">),</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"album"</span><span class="p">),</span><span class="w"> </span><span class="nb">it</span><span class="p">.</span><span class="na">getString</span><span class="p">(</span><span class="s">"grupo"</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-65"><a id="__codelineno-1-65" name="__codelineno-1-65" href="#__codelineno-1-65"></a><span class="w">            </span><span class="p">.</span><span class="na">forEach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">println</span><span class="p">(</span><span class="nb">it</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-1-66"><a id="__codelineno-1-66" name="__codelineno-1-66" href="#__codelineno-1-66"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-67"><a id="__codelineno-1-67" name="__codelineno-1-67" href="#__codelineno-1-67"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>En una base de datos nueva, el primer resultado muestra una canción por álbum, con duraciones de <code>259</code> y <code>355</code> segundos. El segundo vincula <em>Come Together</em> con <em>Abbey Road</em> y <em>The Beatles</em>, y <em>Bohemian Rhapsody</em> con <em>A Night at the Opera</em> y <em>Queen</em>.</p>
+<p>En <code>mongosh</code>, ejecuta <code>use musica_kotlin</code> y <code>show collections</code> para comprobar la carga. Si la unión te devuelve menos canciones de las esperadas, comprueba los valores y tipos BSON de los identificadores. En este ejemplo, <code>$unwind</code> descarta los documentos cuyo array de coincidencias está vacío.</p>
+<p>Continúa con el <a href="../Ejercicio2/">segundo ejercicio</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../Ejercicio/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: 📝Ejercicio obligatorio 1">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                📝Ejercicio obligatorio 1
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../Ejercicio2/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: 📝Ejercicio obligatorio 2">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                📝Ejercicio obligatorio 2
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Alicia Salvador — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank"> Licencia CC BY-NC-SA 4.0 </a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["toc.follow", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.instant.progress", "navigation.indexes", "navigation.tracking", "navigation.footer", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "content.action.edit", "content.action.view", "header.autohide"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../js/lightbox.js"></script>
+      
+        <script src="../../js/tablas.js"></script>
+      
+    
+  </body>
+</html>

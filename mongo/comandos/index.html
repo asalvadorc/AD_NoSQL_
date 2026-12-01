@@ -1,0 +1,1472 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://asalvadorc.github.io/AD_NoSQL_/mongo/comandos/">
+      
+      
+        <link rel="prev" href="../instalacion/">
+      
+      
+        <link rel="next" href="../conexion/">
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.18">
+    
+    
+      
+        <title>🔹Comandos - AD - Accés a Dades - BD NoSQL</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.7e37652d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../css/tablas.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#comandos-de-mongodb" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="AD - Accés a Dades - BD NoSQL" class="md-header__button md-logo" aria-label="AD - Accés a Dades - BD NoSQL" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AD - Accés a Dades - BD NoSQL
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              🔹Comandos
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Compartir" aria-label="Compartir" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  🏠 Inicio
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../Introduccion/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  T7. MongoDB
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spring-mongo/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  T8. Componentes con Spring y MongoDB
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AD - Accés a Dades - BD NoSQL" class="md-nav__button md-logo" aria-label="AD - Accés a Dades - BD NoSQL" data-md-component="logo">
+      
+  <img src="../../assets/logo.png" alt="logo">
+
+    </a>
+    AD - Accés a Dades - BD NoSQL
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    🏠 Inicio
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            🏠 Inicio
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../RA_CE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹RA y CE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Guia_estudio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Guía de estudio
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    T7. MongoDB
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            T7. MongoDB
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Bases de datos documentales
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Mongo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Modelo documental
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../json/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹JSON y BSON
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../instalacion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Instalación
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    🔹Comandos
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Comandos
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#comandos-de-base-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comandos de base de datos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comandos de base de datos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#seleccionar-una-base-de-datos-para-esta-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      Seleccionar una base de datos para esta práctica
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#insertar-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Insertar documentos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtrar-proyectar-y-ordenar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Filtrar, proyectar y ordenar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actualizar-y-eliminar-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Actualizar y eliminar documentos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#crear-renombrar-y-eliminar-una-coleccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear, renombrar y eliminar una colección
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agrupar-peliculas-por-genero" class="md-nav__link">
+    <span class="md-ellipsis">
+      Agrupar películas por género
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencia-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      Referencia rápida
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Referencia rápida">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ampliacion-indices-y-estadisticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ampliación: índices y estadísticas
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conexion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Desde Kotlin
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Ejercicio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    📝Ejercicio obligatorio 1
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../colecciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Colecciones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Ejercicio2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    📝Ejercicio obligatorio 2
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spring-mongo/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    T8. Componentes con Spring y MongoDB
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            T8. Componentes con Spring y MongoDB
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spring-mongo/entorno/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Conexión y modelo documental
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spring-mongo/consultas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Repositorios, consultas y agregaciones
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spring-mongo/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🔹Servicios y API REST
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spring-mongo/proyecto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    📝 Proyecto final
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#comandos-de-base-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comandos de base de datos
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Comandos de base de datos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#seleccionar-una-base-de-datos-para-esta-practica" class="md-nav__link">
+    <span class="md-ellipsis">
+      Seleccionar una base de datos para esta práctica
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#insertar-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Insertar documentos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#filtrar-proyectar-y-ordenar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Filtrar, proyectar y ordenar
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actualizar-y-eliminar-documentos" class="md-nav__link">
+    <span class="md-ellipsis">
+      Actualizar y eliminar documentos
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#crear-renombrar-y-eliminar-una-coleccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Crear, renombrar y eliminar una colección
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agrupar-peliculas-por-genero" class="md-nav__link">
+    <span class="md-ellipsis">
+      Agrupar películas por género
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencia-rapida" class="md-nav__link">
+    <span class="md-ellipsis">
+      Referencia rápida
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Referencia rápida">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ampliacion-indices-y-estadisticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      Ampliación: índices y estadísticas
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="comandos-de-mongodb">Comandos de MongoDB<a class="headerlink" href="#comandos-de-mongodb" title="Permanent link">&para;</a></h1>
+<p>En 1.º de DAM ya trabajaste con las operaciones básicas de MongoDB. Aquí las repasaremos en <code>mongosh</code> con el <a href="../peliculas.json">catálogo de películas</a>. Ejecuta los bloques en orden y en la misma sesión, con la <a href="../instalacion/#comprobar-la-conexion">conexión al servidor comprobada</a>.</p>
+<h2 id="comandos-de-base-de-datos">Comandos de base de datos<a class="headerlink" href="#comandos-de-base-de-datos" title="Permanent link">&para;</a></h2>
+<p>Si te conectas a MongoDB sin indicar una base de datos en la URI, <code>mongosh</code> selecciona <code>test</code> por defecto. Por eso puedes ver <code>test&gt;</code> en la terminal. Ejecuta <code>db.getName()</code> para confirmar cuál tienes seleccionada. El nombre del indicador muestra dónde se ejecutarán los comandos, aunque esa base de datos todavía no aparezca en <code>show dbs</code>. <a href="https://www.mongodb.com/docs/mongodb-shell/run-commands/">Manual de mongosh</a>.</p>
+<p><img alt="Terminal de mongosh con el indicador test&gt; en la última línea" src="../../img/mongosh-test.png" /></p>
+<h3 id="seleccionar-una-base-de-datos-para-esta-practica">Seleccionar una base de datos para esta práctica<a class="headerlink" href="#seleccionar-una-base-de-datos-para-esta-practica" title="Permanent link">&para;</a></h3>
+<p>Usaremos <code>peliculas_pruebas</code> para reunir las colecciones del ejercicio en un sitio propio. Así los recuentos coincidirán con los ejemplos y podrás repetir la práctica sin mezclar los documentos de dos intentos. Si ya la hiciste, elige otro nombre, como <code>peliculas_pruebas_2</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>show dbs</code></td>
+<td>Lista las bases de datos disponibles para tu usuario.</td>
+</tr>
+<tr>
+<td><code>use peliculas_pruebas</code></td>
+<td>Selecciona la base de datos para las prácticas.</td>
+</tr>
+<tr>
+<td><code>db.getName()</code></td>
+<td>Muestra el nombre de la base de datos seleccionada.</td>
+</tr>
+<tr>
+<td><code>db.dropDatabase()</code></td>
+<td>Elimina la base de datos seleccionada y sus colecciones. Úsalo solo cuando quieras eliminar por completo una base de datos para las prácticas.</td>
+</tr>
+</tbody>
+</table>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nx">show</span><span class="w"> </span><span class="nx">dbs</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nx">use</span><span class="w"> </span><span class="nx">peliculas_pruebas</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nx">db</span><span class="p">.</span><span class="nx">getName</span><span class="p">()</span>
+</span></code></pre></div>
+<p><code>db.getName()</code> devuelve <code>peliculas_pruebas</code> si has usado ese nombre. <code>use</code> solo cambia la base de datos seleccionada. En esta práctica, la primera inserción crea la base de datos y su colección <code>peliculas</code>. A partir de ahí, la base de datos aparece en <code>show dbs</code>. En <code>db.peliculas.insertOne(...)</code>, <code>db</code> representa la base de datos actual, <code>peliculas</code> es la colección e <code>insertOne()</code> es la operación.</p>
+<div class="admonition warning">
+<p class="admonition-title">Antes de eliminar una base de datos</p>
+<p>Comprueba con <code>db.getName()</code> que tienes seleccionada la base de datos que quieres borrar. Conserva <code>peliculas_pruebas</code> mientras sigas este recorrido.</p>
+</div>
+<h2 id="insertar-documentos">Insertar documentos<a class="headerlink" href="#insertar-documentos" title="Permanent link">&para;</a></h2>
+<p>Inserta una versión abreviada de <em>La chica terrible</em> y recupera el documento usando el identificador que devuelve la inserción.</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">alta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">insertOne</span><span class="p">({</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">"La chica terrible"</span><span class="p">,</span><span class="w"> </span><span class="nx">anio</span><span class="o">:</span><span class="w"> </span><span class="mf">1990</span><span class="p">,</span><span class="w"> </span><span class="nx">genero</span><span class="o">:</span><span class="w"> </span><span class="s2">"Drama"</span><span class="p">,</span><span class="w"> </span><span class="nx">duracion</span><span class="o">:</span><span class="w"> </span><span class="mf">93</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">})</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">findOne</span><span class="p">({</span><span class="w"> </span><span class="nx">_id</span><span class="o">:</span><span class="w"> </span><span class="nx">alta</span><span class="p">.</span><span class="nx">insertedId</span><span class="w"> </span><span class="p">})</span>
+</span></code></pre></div>
+<p>La consulta devuelve la película con un <code>_id</code> de tipo <code>ObjectId</code>. Ejecuta cada bloque de inserción una vez, porque repetirlo añade documentos con identificadores nuevos.</p>
+<p>Añade otras dos películas del catálogo y una ficha temporal para practicar el borrado.</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">insertMany</span><span class="p">([</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">"Hedi"</span><span class="p">,</span><span class="w"> </span><span class="nx">anio</span><span class="o">:</span><span class="w"> </span><span class="mf">2017</span><span class="p">,</span><span class="w"> </span><span class="nx">genero</span><span class="o">:</span><span class="w"> </span><span class="s2">"Drama"</span><span class="p">,</span><span class="w"> </span><span class="nx">duracion</span><span class="o">:</span><span class="w"> </span><span class="mf">88</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">"Bigas x Bigas"</span><span class="p">,</span><span class="w"> </span><span class="nx">anio</span><span class="o">:</span><span class="w"> </span><span class="mf">2017</span><span class="p">,</span><span class="w"> </span><span class="nx">genero</span><span class="o">:</span><span class="w"> </span><span class="s2">"Documental"</span><span class="p">,</span><span class="w"> </span><span class="nx">duracion</span><span class="o">:</span><span class="w"> </span><span class="mf">83</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="s2">"Ficha de prueba"</span><span class="p">,</span><span class="w"> </span><span class="nx">temporal</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">])</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nx">show</span><span class="w"> </span><span class="nx">collections</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">countDocuments</span><span class="p">({})</span>
+</span></code></pre></div>
+<p><code>show collections</code> muestra <code>peliculas</code> y el recuento devuelve <code>4</code>. También puedes comprobar que la base de datos aparece en <code>show dbs</code>.</p>
+<h2 id="filtrar-proyectar-y-ordenar">Filtrar, proyectar y ordenar<a class="headerlink" href="#filtrar-proyectar-y-ordenar" title="Permanent link">&para;</a></h2>
+<p>Consulta los dramas y muestra únicamente el título y el año de cada película. Ordena el resultado por año descendente.</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">find</span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">genero</span><span class="o">:</span><span class="w"> </span><span class="s2">"Drama"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">_id</span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">titulo</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">anio</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">).</span><span class="nx">sort</span><span class="p">({</span><span class="w"> </span><span class="nx">anio</span><span class="o">:</span><span class="w"> </span><span class="o">-</span><span class="mf">1</span><span class="w"> </span><span class="p">})</span>
+</span></code></pre></div>
+<p>El resultado contiene primero <em>Hedi</em> (2017) y después <em>La chica terrible</em> (1990). El primer objeto es el <strong>filtro</strong>. El segundo es la <strong>proyección</strong>, que elige qué campos se devuelven. Con <code>_id: 0</code> se oculta el identificador.</p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Ejemplo</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comparar con <code>$gte</code></td>
+<td><code>db.peliculas.find({ anio: { $gte: 2017 } })</code></td>
+<td><em>Hedi</em> y <em>Bigas x Bigas</em>.</td>
+</tr>
+<tr>
+<td>Admitir varios valores con <code>$in</code></td>
+<td><code>db.peliculas.countDocuments({ genero: { $in: ["Drama", "Documental"] } })</code></td>
+<td><code>3</code>.</td>
+</tr>
+<tr>
+<td>Ordenar y limitar</td>
+<td><code>db.peliculas.find({ genero: "Drama" }).sort({ anio: -1 }).limit(1)</code></td>
+<td>Solo <em>Hedi</em>.</td>
+</tr>
+</tbody>
+</table>
+<p>Otros operadores de comparación son <code>$eq</code>, <code>$ne</code>, <code>$gt</code>, <code>$lt</code> y <code>$lte</code>. Con <code>$and</code> y <code>$or</code> puedes combinar condiciones.</p>
+<h2 id="actualizar-y-eliminar-documentos">Actualizar y eliminar documentos<a class="headerlink" href="#actualizar-y-eliminar-documentos" title="Permanent link">&para;</a></h2>
+<p>Añade a <em>La chica terrible</em> un campo de seguimiento para la práctica. Filtra por su <code>_id</code> para modificar esa ficha concreta.</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">updateOne</span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">_id</span><span class="o">:</span><span class="w"> </span><span class="nx">alta</span><span class="p">.</span><span class="nx">insertedId</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">$set</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">revisada</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">findOne</span><span class="p">({</span><span class="w"> </span><span class="nx">_id</span><span class="o">:</span><span class="w"> </span><span class="nx">alta</span><span class="p">.</span><span class="nx">insertedId</span><span class="w"> </span><span class="p">})</span>
+</span></code></pre></div>
+<p>La primera ejecución devuelve <code>matchedCount: 1</code> y <code>modifiedCount: 1</code>. La consulta muestra <code>revisada: true</code> y conserva los demás campos.</p>
+<p>Comprueba qué documento coincide con el filtro de borrado y elimina la ficha temporal.</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">find</span><span class="p">({</span><span class="w"> </span><span class="nx">temporal</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">deleteOne</span><span class="p">({</span><span class="w"> </span><span class="nx">temporal</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">})</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">countDocuments</span><span class="p">({})</span>
+</span></code></pre></div>
+<p>La consulta muestra <em>Ficha de prueba</em>. El borrado devuelve <code>deletedCount: 1</code> y quedan <code>3</code> películas.</p>
+<table>
+<thead>
+<tr>
+<th>Si necesitas…</th>
+<th>Operación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modificar campos de todos los documentos que cumplan un filtro</td>
+<td><code>updateMany(filtro, { $set: cambios })</code></td>
+</tr>
+<tr>
+<td>Sustituir un documento</td>
+<td><code>replaceOne(filtro, nuevoDocumento)</code>. El documento de reemplazo define los campos que quedarán, además de <code>_id</code>.</td>
+</tr>
+<tr>
+<td>Borrar todos los documentos que cumplan un filtro</td>
+<td><code>deleteMany(filtro)</code>. Comprueba primero las coincidencias con <code>find(filtro)</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="crear-renombrar-y-eliminar-una-coleccion">Crear, renombrar y eliminar una colección<a class="headerlink" href="#crear-renombrar-y-eliminar-una-coleccion" title="Permanent link">&para;</a></h2>
+<p>Crea una colección vacía, comprueba que existe, cambia su nombre y bórrala.</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nx">db</span><span class="p">.</span><span class="nx">createCollection</span><span class="p">(</span><span class="s2">"peliculas_temporal"</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nx">show</span><span class="w"> </span><span class="nx">collections</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas_temporal</span><span class="p">.</span><span class="nx">renameCollection</span><span class="p">(</span><span class="s2">"archivo_temporal"</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nx">show</span><span class="w"> </span><span class="nx">collections</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nx">db</span><span class="p">.</span><span class="nx">archivo_temporal</span><span class="p">.</span><span class="nx">drop</span><span class="p">()</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="nx">show</span><span class="w"> </span><span class="nx">collections</span>
+</span></code></pre></div>
+<p>En el primer listado aparecen <code>peliculas</code> y <code>peliculas_temporal</code>. En el segundo, <code>archivo_temporal</code> sustituye a <code>peliculas_temporal</code>. En el último queda solo <code>peliculas</code>. Recuerda que <code>drop()</code> elimina la colección y todos sus documentos.</p>
+<h2 id="agrupar-peliculas-por-genero">Agrupar películas por género<a class="headerlink" href="#agrupar-peliculas-por-genero" title="Permanent link">&para;</a></h2>
+<p>¿Cuántas películas hay de cada género? Un <em>pipeline</em> de agregación es una lista de etapas. Cada una recibe la salida de la anterior. Empieza por agrupar las tres películas que quedan.</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">aggregate</span><span class="p">([</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">$group</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">_id</span><span class="o">:</span><span class="w"> </span><span class="s2">"$genero"</span><span class="p">,</span><span class="w"> </span><span class="nx">total</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">$sum</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">])</span>
+</span></code></pre></div>
+<p><code>$genero</code> toma el valor del campo <code>genero</code> de cada película. En la salida, <code>_id</code> indica el género del grupo. Obtendrás un grupo <code>Drama</code> con total <code>2</code> y otro <code>Documental</code> con total <code>1</code>. El orden todavía puede variar.</p>
+<p>Añade <code>$sort</code> para mostrar primero el género con más películas. Si dos grupos tienen el mismo total, ordénalos por género.</p>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nx">db</span><span class="p">.</span><span class="nx">peliculas</span><span class="p">.</span><span class="nx">aggregate</span><span class="p">([</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">$group</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">_id</span><span class="o">:</span><span class="w"> </span><span class="s2">"$genero"</span><span class="p">,</span><span class="w"> </span><span class="nx">total</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">$sum</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">$sort</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">total</span><span class="o">:</span><span class="w"> </span><span class="o">-</span><span class="mf">1</span><span class="p">,</span><span class="w"> </span><span class="nx">_id</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">])</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>_id</th>
+<th style="text-align: right;">total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drama</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Documental</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>También puedes incorporar <code>$match</code> antes de agrupar para filtrar las películas o <code>$project</code> al final para cambiar los campos de salida. Más adelante, en <a href="../colecciones/">Colecciones</a>, combinarás datos con <code>$lookup</code> y trabajarás con arrays mediante <code>$unwind</code>. En <a href="../../spring-mongo/consultas/">T8</a> volverás a contar películas por género desde Spring.</p>
+<h2 id="referencia-rapida">Referencia rápida<a class="headerlink" href="#referencia-rapida" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Comandos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insertar, consultar y contar</td>
+<td><code>insertOne()</code>, <code>insertMany()</code>, <code>find()</code>, <code>findOne()</code>, <code>countDocuments()</code></td>
+</tr>
+<tr>
+<td>Actualizar o borrar documentos</td>
+<td><code>updateOne()</code>, <code>updateMany()</code>, <code>replaceOne()</code>, <code>deleteOne()</code>, <code>deleteMany()</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="ampliacion-indices-y-estadisticas">Ampliación: índices y estadísticas<a class="headerlink" href="#ampliacion-indices-y-estadisticas" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Necesidad</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crear un índice por género</td>
+<td><code>db.peliculas.createIndex({ genero: 1 })</code></td>
+</tr>
+<tr>
+<td>Consultar o retirar el índice del ejemplo</td>
+<td><code>db.peliculas.getIndexes()</code>, <code>db.peliculas.dropIndex("genero_1")</code></td>
+</tr>
+<tr>
+<td>Consultar estadísticas o versión</td>
+<td><code>db.stats()</code>, <code>db.peliculas.stats()</code>, <code>db.version()</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../instalacion/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: 🔹Instalación">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                🔹Instalación
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../conexion/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: 🔹Desde Kotlin">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                🔹Desde Kotlin
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © 2026 Alicia Salvador — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank"> Licencia CC BY-NC-SA 4.0 </a>
+
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["toc.follow", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.instant", "navigation.instant.progress", "navigation.indexes", "navigation.tracking", "navigation.footer", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips", "content.action.edit", "content.action.view", "header.autohide"], "search": "../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.92b07e13.min.js"></script>
+      
+        <script src="../../js/lightbox.js"></script>
+      
+        <script src="../../js/tablas.js"></script>
+      
+    
+  </body>
+</html>
