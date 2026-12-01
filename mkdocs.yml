@@ -1,58 +1,114 @@
-site_url : https://asalvadorc.github.io/AD_BD_NoSQL_
-
+site_url: https://asalvadorc.github.io/AD_NoSQL_/
 site_name: AD - Accés a Dades - BD NoSQL
+
+copyright: >
+  © 2026 Alicia Salvador —
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">
+  Licencia CC BY-NC-SA 4.0
+  </a>
 
 extra_css:
   - css/extra.css
-  - img/favicon.ico 
-  - css/copy-button.css
+  - css/tablas.css
 
 extra_javascript:
-  - js/copy-button.js  
+  - js/lightbox.js
+  - js/tablas.js
 
-theme: 
-  name: readthedocs
+theme:
+  name: material
+  language: es
+  font:
+    text: Inter
+    code: JetBrains Mono
+  logo: assets/logo.png
+  favicon: img/favicon.ico
   features:
-    - navigation.expand
-    - navigation.sections
+    - toc.follow
     - navigation.tabs
-    - copy-to-clipboard
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.indexes
+    - navigation.tracking
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - search.share
     - content.code.copy
-  logo: assets/logocaminas.png
-    
-
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+    - content.action.edit
+    - content.action.view
+    - header.autohide
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Cambiar a modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Cambiar a modo claro
 
 markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
   - admonition
-  - tables    
+  - tables
   - attr_list
-  - toc
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
   - md_in_html
+  - pymdownx.details
+  - meta
+  - toc:
+      toc_depth: 3
+      permalink: True
 
 nav:
 
-- BD Documentales nativas:
+- 🏠 Inicio:
+  - index.md
   - 🔹RA y CE: RA_CE.md
-  - 🔹Introducción: Introduccion.md
-- MONGO:
-  - 🔹Introducción: mongo/Mongo.md
-  - 🔹JSON: mongo/json.md
+  - 🔹Guía de estudio: Guia_estudio.md
+- T7. MongoDB:
+  - 🔹Bases de datos documentales: Introduccion.md
+  - 🔹Modelo documental: mongo/Mongo.md
+  - 🔹JSON y BSON: mongo/json.md
   - 🔹Instalación: mongo/instalacion.md
   - 🔹Comandos: mongo/comandos.md
   - 🔹Desde Kotlin: mongo/conexion.md
   - 📝Ejercicio obligatorio 1: mongo/Ejercicio.md
   - 🔹Colecciones: mongo/colecciones.md
   - 📝Ejercicio obligatorio 2: mongo/Ejercicio2.md
+- T8. Componentes con Spring y MongoDB:
+  - spring-mongo/index.md
+  - 🔹Conexión y modelo documental: spring-mongo/entorno.md
+  - 🔹Repositorios, consultas y agregaciones: spring-mongo/consultas.md
+  - 🔹Servicios y API REST: spring-mongo/api.md
+  - 📝 Proyecto final: spring-mongo/proyecto.md
 #- FIREBASE:
  # - 🔹Introducción: firebase/Firebase.md
  # - 🔹Crear una Aplicación: firebase/aplicacion.md
  # - 🔹Realtime DataBase: firebase/Realtime.md
  # - 🔹Cloud Firestore: firebase/Firestore.md
-
-
-
-
-
-
- 
-  

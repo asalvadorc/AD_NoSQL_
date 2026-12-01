@@ -1,7 +1,11 @@
 ---
-title:  "Acceso a Datos - Bases de Datos Documentales Nativas"
+hide:
+  - toc
+title: Acceso a Datos - Bases de Datos Documentales Nativas
 ---
 
+<div class="portada-banner" markdown>
 # Bases de Datos Documentales Nativas
 
-![alt text](portada.png)
+![Portada de Bases de Datos Documentales Nativas](portada.png){.portada-inicio}
+</div>

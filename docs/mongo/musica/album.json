@@ -1,0 +1,14 @@
+[
+  {
+    "_id": "album1",
+    "nombre": "Abbey Road",
+    "grupo_id": "grupo1",
+    "anioLanzamiento": 1969
+  },
+  {
+    "_id": "album2",
+    "nombre": "A Night at the Opera",
+    "grupo_id": "grupo2",
+    "anioLanzamiento": 1975
+  }
+]

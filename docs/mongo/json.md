@@ -1,82 +1,94 @@
-# JSON
+# JSON y BSON
 
-**JSON** (JavaScript Object Notation) es un formato de texto ligero utilizado para almacenar e intercambiar información estructurada entre aplicaciones.
-Aunque su sintaxis proviene de JavaScript, hoy en día es independiente del lenguaje y se usa ampliamente en entornos como Kotlin, Java, Python, Node.js, bases de datos NoSQL, APIs REST, etc.
+Abre [peliculas.json](peliculas.json). El fichero empieza con `[` porque contiene una lista de películas. Cada película está delimitada por llaves y tiene campos con nombre y valor. En JSON, los nombres de los campos y las cadenas llevan comillas dobles.
 
-Un fichero JSON está compuesto por **pares clave–valor**, donde:
+Los valores de un objeto JSON pueden ser cadenas de texto, números, booleanos (`true` o `false`), `null`, objetos o arrays.
 
-- Las **claves** siempre van entre comillas dobles " ".
-- Los **valores** pueden ser:
+## Tipos de estructuras JSON
 
-    - Cadenas de texto ("texto")
-    - Números (42)
-    - Booleanos (true o false)
-    - Objetos (otro conjunto de pares clave-valor { ... })
-    - Arrays o listas ([ ... ])
-    - Valor nulo (null)
+### Objeto simple
 
-**Ejemplos de estructuras JSON**{.azul}
+Un objeto puede representar una película con campos de texto y numéricos.
 
-🔹 **Objeto simple**: Representa un único elemento con propiedades básicas.
+```json
+{
+  "titulo": "Bigas x Bigas",
+  "anio": 2017
+}
+```
 
-    {
-    "nombre": "Ana",
-    "edad": 25,
-    "ciudad": "Valencia"
-    }
+### Objeto con un array
 
-🔹 **Objeto con array**(lista de valores): Incluye un campo que contiene una lista.
+El campo `actores` contiene una lista de nombres.
 
-    {
-    "nombre": "Pedro",
-    "aficiones": ["cine", "fútbol", "viajar"]
-    }
+```json
+{
+  "titulo": "La chica terrible",
+  "actores": ["Lena Stolze", "Hans-Reinhard Müller", "Monika Baumgartner"]
+}
+```
 
-🔹 **Objeto con otro objeto anidado**: Un campo puede contener a su vez otro objeto JSON.
+### Objeto con otro objeto anidado
 
-    {
-    "nombre": "Lucía",
-    "edad": 30,
-    "direccion": {
-        "calle": "Gran Vía",
-        "ciudad": "Madrid",
-        "codigo_postal": 28013
-    }
-    }
+Si ampliáramos el catálogo, podríamos agrupar los datos del estreno dentro de un objeto `estreno`.
 
-🔹 **Array de objetos**: Cuando necesitamos almacenar varios elementos similares (por ejemplo, una lista de productos o alumnos).
+```json
+{
+  "titulo": "La chica terrible",
+  "estreno": {
+    "anio": 1990,
+    "tituloOriginal": "The nasty girl"
+  }
+}
+```
 
-    {
-    "alumnos": [
-        { "nombre": "Carlos", "nota": 8.5 },
-        { "nombre": "María", "nota": 9.2 },
-        { "nombre": "Laura", "nota": 7.8 }
-    ]
-    }
+### Objeto con un array de objetos
 
-🔹 **Combinación compleja (objetos + arrays + anidamientos)**: Para representar datos estructurados, como los de una tienda online.
+En el modelo por intérprete, cada elemento de la filmografía es un objeto con el título y el año de una película.
 
-    {
-    "pedido": {
-        "id": 101,
-        "fecha": "2025-10-11",
-        "cliente": {
-        "nombre": "Javier López",
-        "email": "jlopez@example.com"
-        },
-        "productos": [
-        { "nombre": "Ratón inalámbrico", "precio": 19.99, "cantidad": 1 },
-        { "nombre": "Teclado mecánico", "precio": 49.95, "cantidad": 1 }
-        ],
-        "total": 69.94
-    }
-    }
+```json
+{
+  "nombre": "Lena Stolze",
+  "peliculas": [
+    { "titulo": "La chica terrible", "anio": 1990 },
+    { "titulo": "El último pase", "anio": 1992 }
+  ]
+}
+```
 
+### Combinación de objetos y arrays
 
-🔹 **Array de objetos principales**: También se puede usar un array como estructura raíz, por ejemplo, para representar varios registros en un mismo fichero:
+Un mismo objeto puede combinar varias estructuras. En esta ampliación del catálogo, `estreno` agrupa los datos del estreno y `actores` mantiene la lista del reparto.
 
-    [
-        { "nombre": "Ana", "edad": 25 },
-        { "nombre": "Pedro", "edad": 31 },
-        { "nombre": "Lucía", "edad": 28 }
-    ]
+```json
+{
+  "titulo": "La chica terrible",
+  "estreno": { "anio": 1990, "tituloOriginal": "The nasty girl" },
+  "actores": ["Lena Stolze", "Hans-Reinhard Müller", "Monika Baumgartner"]
+}
+```
+
+### Array de objetos como estructura principal
+
+El [fichero del catálogo](peliculas.json) sigue esta estructura. Cada elemento del array se convierte en un documento al cargar la colección.
+
+```json
+[
+  { "titulo": "La chica terrible", "anio": 1990 },
+  { "titulo": "Bigas x Bigas", "anio": 2017 }
+]
+```
+
+## BSON y JSON extendido
+
+**JSON** es el formato de texto del fichero. **BSON** es el formato binario que usa MongoDB para almacenar los documentos y admite tipos adicionales, como `ObjectId` y fechas. [Tipos BSON](https://www.mongodb.com/docs/manual/reference/bson-types/).
+
+Si exportamos un documento como **JSON extendido de MongoDB**, el campo `$oid` conserva la información de que el valor es un `ObjectId`. El identificador del ejemplo es ilustrativo. Guardar únicamente los 24 caracteres como una cadena JSON representa un valor de tipo texto. [JSON extendido de MongoDB](https://www.mongodb.com/docs/manual/reference/mongodb-extended-json/).
+
+```json
+{
+  "_id": { "$oid": "507f1f77bcf86cd799439011" },
+  "titulo": "La chica terrible",
+  "anio": 1990
+}
+```

@@ -350,7 +350,7 @@ Es especialmente útil cuando trabajamos con **$lookup**, porque las consultas d
               }
             ]
 
-Cada cliente tiene un array con sus pedidos, pero si queremos hacer un segundo $lookup (por ejemplo, para unir detalles de los pedidos), MongoDB no puede unir arrays directamente.
+Cada cliente tiene un array con sus pedidos. `$lookup` puede comparar los elementos de un campo local de tipo array con un campo escalar. En este ejemplo usamos `$unwind` para obtener un documento por pedido y asociar sus detalles por separado. [Uso de arrays con $lookup](https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/#use--lookup-with-an-array).
 
 !!!Note "Ejemplo con $unwind"
           db.clientes.aggregate([
@@ -391,563 +391,95 @@ Ahora, cada cliente tiene múltiples documentos, uno por cada pedido, lo que per
 
 ----
 
-
-## 🔹Desde Kotlin
-
-En esta práctica trabajaremos desde IntelliJ con Kotlin, **Jackson y KMongo** para construir un ejemplo completo de varias colecciones en MongoDB sobre información musical. Utilizaremos Jackson (ObjectMapper) para deserializar los ficheros JSON a data classes de Kotlin, y KMongo para conectarnos, insertar, consultar y ejecutar agregaciones (incluyendo $lookup y $unwind). Jackson nos permitirá, además, mapear fácilmente resultados de agregación (documentos BSON) a clases Kotlin mediante convertValue, lo que simplifica mucho el trabajo con pipelines.
-
-**Modelo de datos:**
-
-- **grupos**: contiene información sobre grupos musicales.
-- **estilo**: define los distintos estilos musicales (Rock, Jazz, etc.).
-- **album**: recoge los discos publicados por los grupos.
-- **canciones**: contiene las canciones que forman parte de los álbumes.
-
-Cada colección está relacionada con otras a través de campos que actúan como **referencias**.
-
-**Relación: grupos → estilo**
-
-Cada grupo pertenece a un único estilo musical, representado por el campo estilo_id, que hace referencia al campo _id de la colección estilo.  
-Relación **1:N**: un estilo puede estar asociado a varios grupos, pero cada grupo tiene solo un estilo.
-
-        // Colección: grupos
-        [
-        {
-            _id: "grupo1",
-            nombre: "The Beatles",
-            año_creacion: 1960,
-            estilo_id: "estilo1"
-        },
-        {
-            _id: "grupo2",
-            nombre: "Queen",
-            año_creacion: 1970,
-            estilo_id: "estilo2"
-        }
-        ]
-
-        // Colección: estilo
-        [
-        {
-            _id: "estilo1",
-            nombre: "Rock"
-        },
-        {
-            _id: "estilo2",
-            nombre: "Rock Clásico"
-        }
-        ]
-
-**Relación: album → grupos**
-
-Cada álbum pertenece a un grupo concreto. Esto se representa mediante el campo grupo_id, que contiene el _id del grupo.  
-Relación **1:N**: un grupo puede tener muchos álbumes, pero cada álbum pertenece a un único grupo.
-
-        // Colección: album
-        [
-        {
-            _id: "album1",
-            nombre: "Abbey Road",
-            grupo_id: "grupo1",
-            año_lanzamiento: 1969
-        },
-        {
-            _id: "album2",
-            nombre: "A Night at the Opera",
-            grupo_id: "grupo2",
-            año_lanzamiento: 1975
-        }
-        ]
-
-**Relación: canciones → album**
-
-Cada canción pertenece a un álbum, identificado mediante el campo album_id.  
-Relación **1:N**: un álbum puede tener muchas canciones, pero cada canción pertenece a un solo álbum.
-
-        // Colección: canciones
-        [
-        {
-            _id: "cancion1",
-            nombre: "Come Together",
-            album_id: "album1",
-            duracion: 259
-        },
-        {
-            _id: "cancion2",
-            nombre: "Bohemian Rhapsody",
-            album_id: "album2",
-            duracion: 355
-        }
-        ]
-
-**Estrategia para construir la BD**{.azul}
-
-La mejor estrategia para construir la base de datos a partir de archivos JSON es cargar los datos de cada colección desde cada archivo independiente y luego insertarlos en MongoDB usando KMongo o el driver oficial. Así mantienes la separación de datos y facilitas la actualización o migración futura.
-
-
-1️⃣ Crea un archivo para cada colección:
-
-  - grupos.json
-
-  - estilo.json
-
-  - album.json
-
-  - canciones.json
-
-Los guradaremos en un paquete nuevo llamado **musica** dentro del paquete **kmongo**, que ya teníamos creado:
-
-![alt text](image.png)
-
-2️⃣ Creamos un programa main() que lea cada archivo JSON y lo conviérta a una lista de objetos kotlin utilizando la libreia Jackson e insertamos los objetos en MongoDB utilizando KMongo.
-
-
-
-    package kmongo.musica
-
-    import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
-    import com.fasterxml.jackson.module.kotlin.readValue
-    import org.litote.kmongo.*
-    import java.io.File
-
-    // 📦 Data classes
-    data class Grupo(val _id: String, val nombre: String, val año_creacion: Int, val estilo_id: String)
-    data class Estilo(val _id: String, val nombre: String)
-    data class Album(val _id: String, val nombre: String, val grupo_id: String, val año_lanzamiento: Int)
-    data class Cancion(val _id: String, val nombre: String, val album_id: String, val duracion: Int)
-
-
-
-
-    val client = KMongo.createClient("mongodb://localhost:27017")
-    val database = client.getDatabase("musicaDB")
-    val mapper = jacksonObjectMapper()
-
-    fun cargarGrupos() {
-        val archivo = File("src/main/kotlin/kmongo/musica/grupos.json")
-        val lista: List<Grupo> = mapper.readValue(archivo)
-
-        val coleccion = database.getCollection<Grupo>("grupos")
-        coleccion.drop()
-        coleccion.insertMany(lista)
-
-        println("✅ Grupos insertados:")
-        for (g in lista) println("🎸 ${g.nombre} (${g.año_creacion})")
-    }
-
-    fun cargarEstilos() {
-        val archivo = File("src/main/kotlin/kmongo/musica/estilo.json")
-        val lista: List<Estilo> = mapper.readValue(archivo)
-
-        val coleccion = database.getCollection<Estilo>("estilo")
-        coleccion.drop()
-        coleccion.insertMany(lista)
-
-        println("✅ Estilos insertados:")
-        for (e in lista) println("🎶 ${e.nombre}")
-    }
-
-    fun cargarAlbumes() {
-        val archivo = File("src/main/kotlin/kmongo/musica/album.json")
-        val lista: List<Album> = mapper.readValue(archivo)
-
-        val coleccion = database.getCollection<Album>("album")
-        coleccion.drop()
-        coleccion.insertMany(lista)
-
-        println("✅ Álbumes insertados:")
-        for (a in lista) println("💿 ${a.nombre} (${a.año_lanzamiento})")
-    }
-
-    fun cargarCanciones() {
-        val archivo = File("src/main/kotlin/kmongo/musica/canciones.json")
-        val lista: List<Cancion> = mapper.readValue(archivo)
-
-        val coleccion = database.getCollection<Cancion>("canciones")
-        coleccion.drop()
-        coleccion.insertMany(lista)
-
-        println("✅ Canciones insertadas:")
-        for (c in lista) println("🎵 ${c.nombre} - ${c.duracion} segundos")
-    }
-
-    fun main() {
-        cargarGrupos()
-        cargarEstilos()
-        cargarAlbumes()
-        cargarCanciones()
-
-        client.close()
-        println("🎉 Base de datos cargada correctamente y conexión cerrada.")
-    }
-
-**Comprobar  las colecciones desde el shell**{.azul}
-
-    mongosh
-    use musicaDB
-    show collections
-    db.grupos.find().pretty()
-    db.album.find().pretty()
-    db.canciones.find().pretty()
-    db.estilo.find().pretty()
-
-### 🔹 Agregación
-
-Antes de unir colecciones con $lookup, empezaremos con un ejercicio de agregación sobre una única colección de nuestra base de datos musical. Usaremos la colección canciones, que contiene los campos _id, nombre, album_id y duracion. Desde IntelliJ + Kotlin, con Jackson y KMongo, construiremos un pipeline que calcule métricas por album_id sin realizar joins.
-
-El objetivo es afianzar la mecánica del framework de agregación (sin $lookup) para obtener, por cada álbum (referenciado por album_id):
-
-
-- número de canciones ($sum)
-- duración total en segundos ($sum)
-- duración media ($avg)
-- duración mínima y máxima ($min, $max)
-
-!!!Warning "Clases intermedias"
-    Cuando trabajamos con KMongo en Kotlin, las consultas simples (find, insert, update) devuelven documentos con la misma estructura que las data class que usamos para mapear las colecciones. Sin embargo, esto cambia completamente cuando usamos **agregaciones**. El documento que sale de la agregación **NO** tiene la misma forma que el documento original almacenado en la colección. La solución es utilizar **data class intermedias** que representan la forma exacta del documento que produce una etapa concreta de la agregación.
-
-🔹Añade la clase que refleja exactamente lo que proyecta el pipeline: id de álbum, nombre y métricas.
-
-    data class StatsAlbum(
-        val album_id: String,
-        val album_nombre: String,
-        val total_canciones: Int,
-        val duracion_total: Int,      // segundos
-        val duracion_media: Double,   // ya redondeada a 1 decimal
-        val duracion_min: Int,
-        val duracion_max: Int
-    )
-
-🔹 Añade la función de agregación ($group + $lookup + $unwind + $project + $sort)
-
-    /** 📊 Agregación en UNA colección: estadísticas por álbum (solo 'canciones') */
-    fun estadisticasCancionesPorAlbum() {
-        val colDocs = database
-            .getCollection<Cancion>("canciones")
-            .withDocumentClass(Document::class.java)
-
-        val pipeline = listOf(
-            // 1) Agrupar en 'canciones' por album_id y calcular métricas
-            Document("\$group", Document()
-                .append("_id", "\$album_id")
-                .append("total_canciones", Document("\$sum", 1))
-                .append("duracion_total", Document("\$sum", "\$duracion"))
-                .append("duracion_media_raw", Document("\$avg", "\$duracion"))
-                .append("duracion_min", Document("\$min", "\$duracion"))
-                .append("duracion_max", Document("\$max", "\$duracion"))
-            ),
-            // 2) Unir con 'album' para obtener el nombre del álbum
-            Document("\$lookup", Document()
-                .append("from", "album")
-                .append("localField", "_id")
-                .append("foreignField", "_id")
-                .append("as", "album")),
-            Document("\$unwind", "\$album"),
-            // 3) Proyección final (renombrar, redondear y seleccionar campos)
-            Document("\$project", Document()
-                .append("_id", 0)
-                .append("album_id", "\$_id")
-                .append("album_nombre", "\$album.nombre")
-                .append("total_canciones", 1)
-                .append("duracion_total", 1)
-                .append("duracion_min", 1)
-                .append("duracion_max", 1)
-                .append("duracion_media", Document("\$round", listOf("\$duracion_media_raw", 1)))
-            ),
-            // 4) Ordenar por más canciones y luego por más duración total
-            Document("\$sort", Document("total_canciones", -1).append("duracion_total", -1))
-        )
-
-        val resultado = colDocs.aggregate(pipeline)
-            .map { d -> mapper.convertValue(d, StatsAlbum::class.java) }
-            .toList()
-
-        println("\n📊 Estadísticas por álbum:")
-        resultado.forEach { s ->
-            println(
-                "💿 ${s.album_nombre} (${s.album_id}) — " +
-                        "🎵 ${s.total_canciones} | ⏱ total=${mmss(s.duracion_total)} " +
-                        "| avg=${"%.1f".format(s.duracion_media)}s " +
-                        "| min=${mmss(s.duracion_min)} | max=${mmss(s.duracion_max)}"
-            )
-        }
-    }
-
-
-🔹Incorporamos la función a main()
-
-    fun main() {
-      estadisticasCancionesPorAlbum()
-    }  
-
-
-### 🔹 Consultas con $lookup y $unwind    
-
-Con la base de datos musical ya cargada, vamos a ilustrar cómo consultar datos relacionados en MongoDB usando el pipeline de agregación. En concreto, veremos un ejemplo que:
-
-- Une colecciones con $lookup (p. ej., canciones → album → grupos) para simular un JOIN.
-
-- Normaliza resultados con $unwind cuando el lookup devuelve arrays, transformándolos en documentos planos y fáciles de consumir.
-
-- el nombre de la canción,
-- el álbum al que pertenece,
-- y el grupo que interpreta ese álbum.
-
-Esto requiere dos niveles de unión:
-
-  canciones → album → grupo
-
-
-🔹 Añade estas clases adicionales para representar el resultado de la consulta multinivel (anotamos las clases con @JsonIgnoreProperties(ignoreUnknown = true) para que Jackson ignore cualquier campo que no esté declarado):
-
-
-    import com.fasterxml.jackson.annotation.JsonIgnoreProperties
-
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    data class CancionConAlbumYGrupo(
-        val _id: String,
-        val nombre: String,
-        val duracion: Int,
-        val album: AlbumConGrupo?
-    )
-
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    data class AlbumConGrupo(
-        val _id: String,
-        val nombre: String,
-        val año_lanzamiento: Int,
-        val grupo: Grupo
-    )
-
-
-
-🔹 Añade la función **mostrarCancionesConAlbumYGrupo()**
-
-Pega esta función al final del archivo (fuera de main, pero dentro del mismo archivo):
-
-    fun mostrarCancionesConAlbumYGrupo() {
-        val resultado = database.getCollection<Cancion>("canciones")
-            .aggregate<CancionConAlbumYGrupo>(
-                listOf(
-                    lookup("album", "album_id", "_id", "album"),
-                    unwind("\$album"),
-                    lookup("grupos", "album.grupo_id", "_id", "album.grupo"),
-                    unwind("\$album.grupo")
+## Desde Kotlin
+
+Reutiliza el proyecto y la dependencia del [driver oficial síncrono de Kotlin](conexion.md). Aquí trabajaremos con una base de datos para las prácticas llamada `musica_kotlin` y cuatro colecciones relacionadas por identificadores de texto.
+
+| Colección | Fichero | Referencia |
+|---|---|---|
+| `estilo` | [estilo.json](musica/estilo.json) | Catálogo de estilos. |
+| `grupos` | [grupos.json](musica/grupos.json) | `estilo_id` apunta a `estilo._id`. |
+| `album` | [album.json](musica/album.json) | `grupo_id` apunta a `grupos._id`. |
+| `canciones` | [canciones.json](musica/canciones.json) | `album_id` apunta a `album._id`. |
+
+Guarda los cuatro ficheros en `src/main/resources/musica`. Este ejemplo carga los documentos por `_id` y usa `$setOnInsert` para conservar los que ya existen. El nombre del fichero coincide con el de la colección.
+
+### Cargar las colecciones y consultar los resultados
+
+Crea un programa de consola con el siguiente código. El primer pipeline agrupa canciones por álbum. El segundo reúne canciones, álbumes y grupos. Como ambos resultados tienen una estructura distinta a la de un documento de `canciones`, los representamos con dos clases de datos específicas.
+
+```kotlin
+import com.mongodb.client.model.Filters.eq
+import com.mongodb.client.model.UpdateOptions
+import com.mongodb.kotlin.client.MongoClient
+import org.bson.Document
+
+data class TotalAlbum(val albumId: String, val canciones: Int, val duracionTotal: Int)
+data class CancionConGrupo(val cancion: String, val album: String, val grupo: String)
+
+fun main() {
+    val uri = System.getenv("MONGODB_URI") ?: "mongodb://127.0.0.1:27017"
+
+    MongoClient.create(uri).use { cliente ->
+        val bd = cliente.getDatabase("musica_kotlin")
+
+        for (nombre in listOf("estilo", "grupos", "album", "canciones")) {
+            val ruta = "/musica/$nombre.json"
+            val recurso = checkNotNull(object {}.javaClass.getResourceAsStream(ruta)) {
+                "Falta el recurso $ruta"
+            }
+            val json = recurso.bufferedReader(Charsets.UTF_8).use { it.readText() }
+            val documentos = Document.parse("""{"datos": $json}""")
+                .getList("datos", Document::class.java)
+            val coleccion = bd.getCollection<Document>(nombre)
+
+            for (documento in documentos) {
+                coleccion.updateOne(
+                    eq("_id", documento.getString("_id")),
+                    Document("\$setOnInsert", documento),
+                    UpdateOptions().upsert(true)
                 )
-            )
-            .toList()
-
-        println("\n🎶 Canciones con su álbum y grupo:")
-        for (c in resultado) {
-            println("🎵 ${c.nombre} (${c.duracion}s) - Álbum: ${c.album.nombre} - Grupo: ${c.album.grupo.nombre}")
+            }
         }
-    }
 
-🔹 Incorporamos la función a main()
+        val canciones = bd.getCollection<Document>("canciones")
 
-    fun main() {
-          mostrarCancionesConAlbumYGrupo()
-    }  
+        val totalesPorAlbum = listOf(
+            Document("\$group", Document("_id", "\$album_id")
+                .append("canciones", Document("\$sum", 1))
+                .append("duracionTotal", Document("\$sum", "\$duracion"))),
+            Document("\$sort", Document("_id", 1))
+        )
+        canciones.aggregate<Document>(totalesPorAlbum)
+            .map { TotalAlbum(it.getString("_id"), it.getInteger("canciones"), it.getInteger("duracionTotal")) }
+            .forEach { println(it) }
 
-
-### 🔹Programa completo
-
-    package kmongo.musica
-
-    import com.fasterxml.jackson.annotation.JsonIgnoreProperties
-    import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
-    import com.fasterxml.jackson.module.kotlin.readValue
-    import org.bson.Document
-    import org.litote.kmongo.*
-    import java.io.File
-
-    // 📦 Data classes
-    data class Grupo(val _id: String, val nombre: String, val año_creacion: Int, val estilo_id: String)
-    data class Estilo(val _id: String, val nombre: String)
-    data class Album(val _id: String, val nombre: String, val grupo_id: String, val año_lanzamiento: Int)
-    data class Cancion(val _id: String, val nombre: String, val album_id: String, val duracion: Int)
-
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    data class CancionConAlbumYGrupo(
-        val _id: String,
-        val nombre: String,
-        val duracion: Int,
-        val album: AlbumConGrupo?
-    )
-
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    data class AlbumConGrupo(
-        val _id: String,
-        val nombre: String,
-        val año_lanzamiento: Int,
-        val grupo: Grupo
-    )
-
-    data class StatsAlbum(
-        val album_id: String,
-        val album_nombre: String,
-        val total_canciones: Int,
-        val duracion_total: Int,      // segundos
-        val duracion_media: Double,   // ya redondeada a 1 decimal
-        val duracion_min: Int,
-        val duracion_max: Int
-    )
-
-    // funicón para formatear segundos a mm:ss
-    private fun mmss(seg: Int) = "%d:%02d".format(seg / 60, seg % 60)
-
-
-    val client = KMongo.createClient("mongodb://localhost:27017")
-    val database = client.getDatabase("musicaDB")
-    val mapper = jacksonObjectMapper()
-
-    fun cargarGrupos() {
-        val archivo = File("src/main/kotlin/kmongo/musica/grupos.json")
-        val lista: List<Grupo> = mapper.readValue(archivo)
-
-        val coleccion = database.getCollection<Grupo>("grupos")
-        coleccion.drop()
-        coleccion.insertMany(lista)
-
-        println("✅ Grupos insertados:")
-        for (g in lista) println("🎸 ${g.nombre} (${g.año_creacion})")
-    }
-
-    fun cargarEstilos() {
-        val archivo = File("src/main/kotlin/kmongo/musica/estilo.json")
-        val lista: List<Estilo> = mapper.readValue(archivo)
-
-        val coleccion = database.getCollection<Estilo>("estilo")
-        coleccion.drop()
-        coleccion.insertMany(lista)
-
-        println("✅ Estilos insertados:")
-        for (e in lista) println("🎶 ${e.nombre}")
-    }
-
-    fun cargarAlbumes() {
-        val archivo = File("src/main/kotlin/kmongo/musica/album.json")
-        val lista: List<Album> = mapper.readValue(archivo)
-
-        val coleccion = database.getCollection<Album>("album")
-        coleccion.drop()
-        coleccion.insertMany(lista)
-
-        println("✅ Álbumes insertados:")
-        for (a in lista) println("💿 ${a.nombre} (${a.año_lanzamiento})")
-    }
-
-    fun cargarCanciones() {
-        val archivo = File("src/main/kotlin/kmongo/musica/canciones.json")
-        val lista: List<Cancion> = mapper.readValue(archivo)
-
-        val coleccion = database.getCollection<Cancion>("canciones")
-        coleccion.drop()
-        coleccion.insertMany(lista)
-
-        println("✅ Canciones insertadas:")
-        for (c in lista) println("🎵 ${c.nombre} - ${c.duracion} segundos")
-    }
-
-
-
-    /** 📊 Agregación en UNA colección: estadísticas por álbum (solo 'canciones') */
-    fun estadisticasCancionesPorAlbum() {
-        val colDocs = database
-            .getCollection<Cancion>("canciones")
-            .withDocumentClass(Document::class.java)
-
-        val pipeline = listOf(
-            // 1) Agrupar en 'canciones' por album_id y calcular métricas
-            Document("\$group", Document()
-                .append("_id", "\$album_id")
-                .append("total_canciones", Document("\$sum", 1))
-                .append("duracion_total", Document("\$sum", "\$duracion"))
-                .append("duracion_media_raw", Document("\$avg", "\$duracion"))
-                .append("duracion_min", Document("\$min", "\$duracion"))
-                .append("duracion_max", Document("\$max", "\$duracion"))
-            ),
-            // 2) Unir con 'album' para obtener el nombre del álbum
-            Document("\$lookup", Document()
-                .append("from", "album")
-                .append("localField", "_id")
+        val cancionesConGrupo = listOf(
+            Document("\$lookup", Document("from", "album")
+                .append("localField", "album_id")
                 .append("foreignField", "_id")
                 .append("as", "album")),
             Document("\$unwind", "\$album"),
-            // 3) Proyección final (renombrar, redondear y seleccionar campos)
-            Document("\$project", Document()
-                .append("_id", 0)
-                .append("album_id", "\$_id")
-                .append("album_nombre", "\$album.nombre")
-                .append("total_canciones", 1)
-                .append("duracion_total", 1)
-                .append("duracion_min", 1)
-                .append("duracion_max", 1)
-                .append("duracion_media", Document("\$round", listOf("\$duracion_media_raw", 1)))
-            ),
-            // 4) Ordenar por más canciones y luego por más duración total
-            Document("\$sort", Document("total_canciones", -1).append("duracion_total", -1))
+            Document("\$lookup", Document("from", "grupos")
+                .append("localField", "album.grupo_id")
+                .append("foreignField", "_id")
+                .append("as", "grupo")),
+            Document("\$unwind", "\$grupo"),
+            Document("\$project", Document("_id", 0)
+                .append("cancion", "\$nombre")
+                .append("album", "\$album.nombre")
+                .append("grupo", "\$grupo.nombre")),
+            Document("\$sort", Document("cancion", 1))
         )
-
-        val resultado = colDocs.aggregate(pipeline)
-            .map { d -> mapper.convertValue(d, StatsAlbum::class.java) }
-            .toList()
-
-        println("\n📊 Estadísticas por álbum:")
-        resultado.forEach { s ->
-            println(
-                "💿 ${s.album_nombre} (${s.album_id}) — " +
-                        "🎵 ${s.total_canciones} | ⏱ total=${mmss(s.duracion_total)} " +
-                        "| avg=${"%.1f".format(s.duracion_media)}s " +
-                        "| min=${mmss(s.duracion_min)} | max=${mmss(s.duracion_max)}"
-            )
-        }
+        canciones.aggregate<Document>(cancionesConGrupo)
+            .map { CancionConGrupo(it.getString("cancion"), it.getString("album"), it.getString("grupo")) }
+            .forEach { println(it) }
     }
+}
+```
 
-    fun mostrarCancionesConAlbumYGrupo() {
-        val pipeline = listOf(
-            lookup("album", "album_id", "_id", "album"),
-            unwind("\$album"),
-            lookup("grupos", "album.grupo_id", "_id", "album.grupo"),
-            unwind("\$album.grupo")
-        )
+En una base de datos nueva, el primer resultado muestra una canción por álbum, con duraciones de `259` y `355` segundos. El segundo vincula *Come Together* con *Abbey Road* y *The Beatles*, y *Bohemian Rhapsody* con *A Night at the Opera* y *Queen*.
 
-        // vista como Document para que aggregate devuelva Document
-        val colDocs = database
-            .getCollection<Cancion>("canciones")
-            .withDocumentClass(Document::class.java)
+En `mongosh`, ejecuta `use musica_kotlin` y `show collections` para comprobar la carga. Si la unión te devuelve menos canciones de las esperadas, comprueba los valores y tipos BSON de los identificadores. En este ejemplo, `$unwind` descarta los documentos cuyo array de coincidencias está vacío.
 
-        val resultado = colDocs
-            .aggregate(pipeline)
-            .map { doc -> mapper.convertValue(doc, CancionConAlbumYGrupo::class.java) }
-            .toList()
-
-        println("\n🎶 Canciones con su álbum y grupo:")
-        for (c in resultado) {
-            val nombreAlbum = c.album?.nombre ?: "Sin álbum"
-            val nombreGrupo = c.album?.grupo?.nombre ?: "Sin grupo"
-            println("🎵 ${c.nombre} (${c.duracion}s) - Álbum: $nombreAlbum - Grupo: $nombreGrupo")
-        }
-    }
-
-
-    fun main() {
-        cargarGrupos()
-        cargarEstilos()
-        cargarAlbumes()
-        cargarCanciones()
-
-        // Agregación en una sola colección
-        estadisticasCancionesPorAlbum()
-        // Consultas con $lookup y $unwind   
-        mostrarCancionesConAlbumYGrupo()
-
-        client.close()
-        println("🎉 Base de datos cargada correctamente y conexión cerrada.")
-    }
-
-
-Resultado final:
-
-
-![alt text](image-1.png)
+Continúa con el [segundo ejercicio](Ejercicio2.md).

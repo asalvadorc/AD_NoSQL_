@@ -1,208 +1,167 @@
-# 🔹 Comandos de MongoDB y su utilización
+# Comandos de MongoDB
 
----
+En 1.º de DAM ya trabajaste con las operaciones básicas de MongoDB. Aquí las repasaremos en `mongosh` con el [catálogo de películas](peliculas.json). Ejecuta los bloques en orden y en la misma sesión, con la [conexión al servidor comprobada](instalacion.md#comprobar-la-conexion).
 
-Los comandos básicos de MongoDB ya se trabajaron en 1.º de DAM, cuando se introdujo el modelo NoSQL y las operaciones fundamentales sobre colecciones y documentos.
+## Comandos de base de datos
 
-En este tema no se pretende volver a explicarlos desde cero, sino ofrecer un resumen práctico y actualizado con los comandos más útiles para consultar, ordenar, filtrar y gestionar datos en MongoDB, que te servirá como recordatorio y punto de partida para los ejercicios de este módulo.
+Si te conectas a MongoDB sin indicar una base de datos en la URI, `mongosh` selecciona `test` por defecto. Por eso puedes ver `test>` en la terminal. Ejecuta `db.getName()` para confirmar cuál tienes seleccionada. El nombre del indicador muestra dónde se ejecutarán los comandos, aunque esa base de datos todavía no aparezca en `show dbs`. [Manual de mongosh](https://www.mongodb.com/docs/mongodb-shell/run-commands/).
 
-MongoDB utiliza su propia **shell interactiva**, llamada **`mongosh`**, que permite ejecutar comandos para administrar bases de datos, colecciones y documentos.  
+![Terminal de mongosh con el indicador test> en la última línea](../img/mongosh-test.png)
 
-Su sintaxis es **muy similar a JavaScript**, ya que cada comando se ejecuta sobre un **objeto base**:
+### Seleccionar una base de datos para esta práctica
 
+Usaremos `peliculas_pruebas` para reunir las colecciones del ejercicio en un sitio propio. Así los recuentos coincidirán con los ejemplos y podrás repetir la práctica sin mezclar los documentos de dos intentos. Si ya la hiciste, elige otro nombre, como `peliculas_pruebas_2`.
 
-    db.coleccion.operacion()
+| Comando | Para qué sirve |
+|---|---|
+| `show dbs` | Lista las bases de datos disponibles para tu usuario. |
+| `use peliculas_pruebas` | Selecciona la base de datos para las prácticas. |
+| `db.getName()` | Muestra el nombre de la base de datos seleccionada. |
+| `db.dropDatabase()` | Elimina la base de datos seleccionada y sus colecciones. Úsalo solo cuando quieras eliminar por completo una base de datos para las prácticas. |
 
-- db → representa la base de datos actual.
-- coleccion → el nombre de la colección sobre la que actuamos.
-- operacion() → el comando que deseamos ejecutar.
+```javascript
+show dbs
+use peliculas_pruebas
+db.getName()
+```
 
+`db.getName()` devuelve `peliculas_pruebas` si has usado ese nombre. `use` solo cambia la base de datos seleccionada. En esta práctica, la primera inserción crea la base de datos y su colección `peliculas`. A partir de ahí, la base de datos aparece en `show dbs`. En `db.peliculas.insertOne(...)`, `db` representa la base de datos actual, `peliculas` es la colección e `insertOne()` es la operación.
 
-## 🔹 Sobre bases de datos
+!!! warning "Antes de eliminar una base de datos"
+    Comprueba con `db.getName()` que tienes seleccionada la base de datos que quieres borrar. Conserva `peliculas_pruebas` mientras sigas este recorrido.
 
-| Comando | Descripción | Ejemplo |
-|----------|--------------|----------|
-| `show dbs` | Muestra todas las bases de datos existentes. | `show dbs` |
-| `use <nombre>` | Cambia a una base de datos (la crea si no existe). | `use biblioteca` |
-| `db.getName()` | Muestra el nombre de la base de datos actual. | `db.getName()` |
-| `db.dropDatabase()` | Elimina la base de datos actual. | `db.dropDatabase()` |
+## Insertar documentos
 
----
+Inserta una versión abreviada de *La chica terrible* y recupera el documento usando el identificador que devuelve la inserción.
 
-## 🔹 Sobre colecciones
+```javascript
+const alta = db.peliculas.insertOne({
+  titulo: "La chica terrible", anio: 1990, genero: "Drama", duracion: 93
+})
+db.peliculas.findOne({ _id: alta.insertedId })
+```
 
-| Comando | Descripción |
-|----------|--------------|
-| `show collections` | Lista todas las colecciones de la base de datos.<br>**Ejemplo:** `show collections` |
-| `db.createCollection("nombre")` | Crea una colección vacía.<br>**Ejemplo:** `db.createCollection("alumnos")` |
-| `db.coleccion.drop()` | Elimina una colección completa.<br>**Ejemplo:** `db.alumnos.drop()` |
-| `db.coleccion.renameCollection("nuevoNombre")` | Cambia el nombre de una colección.<br>**Ejemplo:** `db.alumnos.renameCollection("estudiantes")` |
+La consulta devuelve la película con un `_id` de tipo `ObjectId`. Ejecuta cada bloque de inserción una vez, porque repetirlo añade documentos con identificadores nuevos.
 
----
+Añade otras dos películas del catálogo y una ficha temporal para practicar el borrado.
 
-## 🔹 Operaciones CRUD
+```javascript
+db.peliculas.insertMany([
+  { titulo: "Hedi", anio: 2017, genero: "Drama", duracion: 88 },
+  { titulo: "Bigas x Bigas", anio: 2017, genero: "Documental", duracion: 83 },
+  { titulo: "Ficha de prueba", temporal: true }
+])
+show collections
+db.peliculas.countDocuments({})
+```
 
-### 🔹Inserción
+`show collections` muestra `peliculas` y el recuento devuelve `4`. También puedes comprobar que la base de datos aparece en `show dbs`.
 
-| Comando | Descripción |
-|----------|--------------|
-| `insertOne()` | Inserta un solo documento.<br>**Ejemplo:** `db.alumnos.insertOne({nombre:"Ana", nota:8})` |
-| `insertMany()` | Inserta varios documentos a la vez.<br>**Ejemplo:** `db.alumnos.insertMany([{nombre:"Luis", nota:7}, {nombre:"Marta", nota:9}])` |
+## Filtrar, proyectar y ordenar
 
-> 📌 Si la colección no existe, MongoDB la **creará automáticamente** en el momento de la inserción.
+Consulta los dramas y muestra únicamente el título y el año de cada película. Ordena el resultado por año descendente.
 
-!!!Note "Inserción especificando el id"
-    Si en la inserción del documento no se especifica el campo **_id**, como es el caso de los ejemplos anteriores, Mongo lo genera automáticamente de tipo **ObjectId**.  
-    Pero nosotros podemos poner este campo _id con el valor que queramos. Eso sí, debemos asegurarnos de que ese valor no lo use ningún otro documento de la colección, o nos dará un error.
+```javascript
+db.peliculas.find(
+  { genero: "Drama" },
+  { _id: 0, titulo: 1, anio: 1 }
+).sort({ anio: -1 })
+```
 
+El resultado contiene primero *Hedi* (2017) y después *La chica terrible* (1990). El primer objeto es el **filtro**. El segundo es la **proyección**, que elige qué campos se devuelven. Con `_id: 0` se oculta el identificador.
 
+| Operación | Ejemplo | Resultado esperado |
+|---|---|---|
+| Comparar con `$gte` | `db.peliculas.find({ anio: { $gte: 2017 } })` | *Hedi* y *Bigas x Bigas*. |
+| Admitir varios valores con `$in` | `db.peliculas.countDocuments({ genero: { $in: ["Drama", "Documental"] } })` | `3`. |
+| Ordenar y limitar | `db.peliculas.find({ genero: "Drama" }).sort({ anio: -1 }).limit(1)` | Solo *Hedi*. |
 
----
+Otros operadores de comparación son `$eq`, `$ne`, `$gt`, `$lt` y `$lte`. Con `$and` y `$or` puedes combinar condiciones.
 
-### 🔹Búsqueda
+## Actualizar y eliminar documentos
 
-| Comando | Descripción |
-|----------|--------------|
-| `find()` | Devuelve todos los documentos de la colección.<br>**Ejemplo:** `db.alumnos.find()` |
-| `findOne()` | Devuelve el primer documento que cumple una condición.<br>**Ejemplo:** `db.alumnos.findOne({nombre:"Ana"})` |
-| `find(criterio, proyección)` | Permite filtrar y mostrar solo algunos campos.<br>**Ejemplo:** `db.alumnos.find({nota:{$gte:8}}, {nombre:1, _id:0})` |
+Añade a *La chica terrible* un campo de seguimiento para la práctica. Filtra por su `_id` para modificar esa ficha concreta.
 
+```javascript
+db.peliculas.updateOne(
+  { _id: alta.insertedId },
+  { $set: { revisada: true } }
+)
+db.peliculas.findOne({ _id: alta.insertedId })
+```
 
-📘 **Operadores comunes**:  
-`$eq` (igual), `$ne` (distinto), `$gt` (mayor que), `$lt` (menor que), `$gte` (mayor o igual), `$lte` (menor o igual), `$in`, `$and`, `$or`.
+La primera ejecución devuelve `matchedCount: 1` y `modifiedCount: 1`. La consulta muestra `revisada: true` y conserva los demás campos.
 
----
+Comprueba qué documento coincide con el filtro de borrado y elimina la ficha temporal.
 
-### 🔹 Actualización
+```javascript
+db.peliculas.find({ temporal: true })
+db.peliculas.deleteOne({ temporal: true })
+db.peliculas.countDocuments({})
+```
 
-| Comando | Descripción |
-|----------|--------------|
-| `updateOne(filtro, cambios)` | Actualiza el primer documento que cumpla la condición.<br>**Ejemplo:** `db.alumnos.updateOne({nombre:"Ana"}, {$set:{nota:9}})` |
-| `updateMany(filtro, cambios)` | Actualiza todos los documentos que cumplan la condición.<br>**Ejemplo:** `db.alumnos.updateMany({nota:{$lt:5}}, {$set:{aprobado:false}})` |
-| `replaceOne(filtro, nuevoDoc)` | Sustituye el documento completo.<br>**Ejemplo:** `db.alumnos.replaceOne({nombre:"Ana"}, {nombre:"Ana", nota:10})` |
+La consulta muestra *Ficha de prueba*. El borrado devuelve `deletedCount: 1` y quedan `3` películas.
 
+| Si necesitas… | Operación |
+|---|---|
+| Modificar campos de todos los documentos que cumplan un filtro | `updateMany(filtro, { $set: cambios })` |
+| Sustituir un documento | `replaceOne(filtro, nuevoDocumento)`. El documento de reemplazo define los campos que quedarán, además de `_id`. |
+| Borrar todos los documentos que cumplan un filtro | `deleteMany(filtro)`. Comprueba primero las coincidencias con `find(filtro)`. |
 
-> ⚠️ Usa `$set` para modificar solo algunos campos y **no perder el resto**.
+## Crear, renombrar y eliminar una colección
 
----
+Crea una colección vacía, comprueba que existe, cambia su nombre y bórrala.
 
-### 🔹 Eliminación
+```javascript
+db.createCollection("peliculas_temporal")
+show collections
+db.peliculas_temporal.renameCollection("archivo_temporal")
+show collections
+db.archivo_temporal.drop()
+show collections
+```
 
-| Comando | Descripción |
-|----------|--------------|
-| `deleteOne()` | Elimina el primer documento que cumpla la condición.<br>**Ejemplo:** `db.alumnos.deleteOne({nombre:"Luis"})` |
-| `deleteMany()` | Elimina todos los documentos que cumplan la condición.<br>**Ejemplo:** `db.alumnos.deleteMany({nota:{$lt:5}})` |
+En el primer listado aparecen `peliculas` y `peliculas_temporal`. En el segundo, `archivo_temporal` sustituye a `peliculas_temporal`. En el último queda solo `peliculas`. Recuerda que `drop()` elimina la colección y todos sus documentos.
 
----
+## Agrupar películas por género
 
-**Ejemplo**{.azul}
+¿Cuántas películas hay de cada género? Un *pipeline* de agregación es una lista de etapas. Cada una recibe la salida de la anterior. Empieza por agrupar las tres películas que quedan.
 
+```javascript
+db.peliculas.aggregate([
+  { $group: { _id: "$genero", total: { $sum: 1 } } }
+])
+```
 
-    use biblioteca
-    db.libros.insertMany([
-    {titulo:"1984", autor:"Orwell", año:1949},
-    {titulo:"Fahrenheit 451", autor:"Bradbury", año:1953}
-    ])
+`$genero` toma el valor del campo `genero` de cada película. En la salida, `_id` indica el género del grupo. Obtendrás un grupo `Drama` con total `2` y otro `Documental` con total `1`. El orden todavía puede variar.
 
-    db.libros.find()
-    db.libros.updateOne({titulo:"1984"}, {$set:{año:1950}})
-    db.libros.find({año:{$gte:1950}})
-    db.libros.deleteOne({titulo:"Fahrenheit 451"})
+Añade `$sort` para mostrar primero el género con más películas. Si dos grupos tienen el mismo total, ordénalos por género.
 
+```javascript
+db.peliculas.aggregate([
+  { $group: { _id: "$genero", total: { $sum: 1 } } },
+  { $sort: { total: -1, _id: 1 } }
+])
+```
 
----
+| _id | total |
+|---|---:|
+| Drama | 2 |
+| Documental | 1 |
 
-## 🔹 Consultas avanzadas y ordenación
+También puedes incorporar `$match` antes de agrupar para filtrar las películas o `$project` al final para cambiar los campos de salida. Más adelante, en [Colecciones](colecciones.md), combinarás datos con `$lookup` y trabajarás con arrays mediante `$unwind`. En [T8](../spring-mongo/consultas.md) volverás a contar películas por género desde Spring.
 
-| Comando | Descripción |
-|----------|--------------|
-| `sort()` | Ordena los resultados. `1` ascendente, `-1` descendente.<br>**Ejemplo:** `db.alumnos.find().sort({nota:-1})` |
-| `limit()` | Limita el número de resultados.<br>**Ejemplo:** `db.alumnos.find().limit(3)` |
-| `countDocuments()` | Devuelve el número de documentos que cumplen un filtro.<br>**Ejemplo:** `db.alumnos.countDocuments({nota:{$gte:5}})` |
+## Referencia rápida
 
+| Necesidad | Comandos |
+|---|---|
+| Insertar, consultar y contar | `insertOne()`, `insertMany()`, `find()`, `findOne()`, `countDocuments()` |
+| Actualizar o borrar documentos | `updateOne()`, `updateMany()`, `replaceOne()`, `deleteOne()`, `deleteMany()` |
 
----
+### Ampliación: índices y estadísticas
 
-## 🔹 Índices
-
-| Comando | Descripción |
-|----------|--------------|
-| `createIndex({campo:1})` | Crea un índice ascendente.<br>**Ejemplo:** `db.alumnos.createIndex({nombre:1})` |
-| `getIndexes()` | Muestra los índices existentes.<br>**Ejemplo:** `db.alumnos.getIndexes()` |
-| `dropIndex("nombre_1")` | Elimina un índice.<br>**Ejemplo:** `db.alumnos.dropIndex("nombre_1")` |
-
----
-
-## 🔹 Información útil del entorno
-
-| Comando | Descripción |
-|----------|--------------|
-| `db.stats()` | Muestra estadísticas sobre la base de datos.<br>**Ejemplo:** `db.stats()` |
-| `db.coleccion.stats()` | Muestra estadísticas sobre una colección.<br>**Ejemplo:** `db.alumnos.stats()` |
-| `db.version()` | Devuelve la versión de MongoDB.<br>**Ejemplo:** `db.version()` |
-
-
----
-
-
-## 🔹 Consultas avanzadas con `aggregate()`
-
-El método **`aggregate()`** permite realizar **consultas complejas** y **procesamientos de datos** en varias etapas, similares a las funciones de **GROUP BY, JOIN o HAVING** en SQL.  
-Cada etapa del *pipeline* (tubería) transforma los datos paso a paso.
-
----
-
-**Estructura básica**
-
-    db.coleccion.aggregate([
-    { <etapa1> },
-    { <etapa2> },
-    ...
-    ])
-
-Cada etapa (stage) se representa mediante un objeto precedido por $, que indica la operación a realizar.
-
-
-| Etapa | Descripción |
-|--------|--------------|
-| `$match` | Filtra documentos (equivalente a `WHERE`).<br>**Ejemplo:** `{ $match: { ciudad: "Valencia" } }` |
-| `$project` | Selecciona campos específicos o crea nuevos.<br>**Ejemplo:** `{ $project: { _id:0, nombre:1, nota:1 } }` |
-| `$sort` | Ordena los resultados.<br>**Ejemplo:** `{ $sort: { nota: -1 } }` |
-| `$limit` | Limita el número de resultados.<br>**Ejemplo:** `{ $limit: 5 }` |
-| `$skip` | Omite un número de documentos.<br>**Ejemplo:** `{ $skip: 10 }` |
-| `$group` | Agrupa los documentos por un campo y calcula valores agregados (como `COUNT`, `SUM`, `AVG`).<br>**Ejemplo:** `{ $group: { _id: "$curso", media: { $avg: "$nota" } } }` |
-| `$count` | Devuelve el número total de documentos resultantes.<br>**Ejemplo:** `{ $count: "total" }` |
-| `$lookup` | Realiza una unión entre colecciones (similar a `JOIN`).<br>**Ejemplo:** `{ $lookup: { from: "profesores", localField: "idProfesor", foreignField: "_id", as: "infoProfesor" } }` |
-| `$unwind` | Descompone arrays en múltiples documentos.<br>**Ejemplo:** `{ $unwind: "$aficiones" }` |
-
-
-
-**Ejemplo**{.azul}
-
-Supongamos que quieres agrupar los libros por autor y calcular el año promedio de publicación de sus obras:
-
-    db.libros.aggregate([
-    {
-        $group: {
-        _id: "$autor",              // agrupamos por autor
-        promedioAño: { $avg: "$año" }, // promedio de años
-        cantidadLibros: { $sum: 1 }    // número de libros por autor
-        }
-    }
-    ])
-
-
-
-## ✅ Resumen
-
-| Categoría | Comandos clave |
-|------------|----------------|
-| 📚 **Base de datos** | `show dbs`, `use`, `db.getName()`, `db.dropDatabase()` |
-| 📂 **Colecciones** | `show collections`, `db.createCollection()`, `db.coleccion.drop()` |
-| ➕ **Inserción** | `db.coleccion.insertOne()`, `db.coleccion.insertMany()` |
-| 🔍 **Consulta** | `db.coleccion.find()`, `db.coleccion.findOne()`, `.sort()`, `.limit()` |
-| ✏️ **Actualización** | `db.coleccion.updateOne()`, `db.coleccion.updateMany()`, `$set` |
-| ❌ **Eliminación** | `db.coleccion.deleteOne()`, `db.coleccion.deleteMany()` |
-| 🧩 **Índices** | `db.coleccion.createIndex()`, `db.coleccion.getIndexes()`, `db.coleccion.dropIndex()` |
-| 📈 **Estadísticas** | `db.stats()`, `db.coleccion.stats()`, `db.version()` |
-
+| Necesidad | Ejemplo |
+|---|---|
+| Crear un índice por género | `db.peliculas.createIndex({ genero: 1 })` |
+| Consultar o retirar el índice del ejemplo | `db.peliculas.getIndexes()`, `db.peliculas.dropIndex("genero_1")` |
+| Consultar estadísticas o versión | `db.stats()`, `db.peliculas.stats()`, `db.version()` |

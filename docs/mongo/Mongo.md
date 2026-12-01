@@ -1,90 +1,97 @@
-# MongoDB
+# MongoDB y el modelo documental
 
-📚 MongoDB es un sistema de gestión de bases de datos NoSQL **orientado a documentos**.
-A diferencia de las bases de datos relacionales, que almacenan la información en tablas con filas y columnas, MongoDB guarda los datos en **colecciones** formadas por documentos en formato **BSON** (una representación binaria de JSON).
+MongoDB es un sistema de gestión de bases de datos NoSQL **orientado a documentos**. A diferencia de las bases de datos relacionales, que almacenan la información en tablas con filas y columnas, MongoDB guarda los datos en **colecciones** formadas por documentos en formato **BSON** (una representación binaria de JSON).
 
-Cada documento es una **estructura flexible**, parecida a un objeto de programación, donde los datos se organizan en pares **clave–valor**.
-Esta flexibilidad permite que cada **documento** tenga una estructura diferente, lo que hace que MongoDB se adapte fácilmente a los cambios en los datos sin necesidad de modificar esquemas.
+| Concepto | En el catálogo | Equivalencia aproximada en SQL |
+|---|---|---|
+| Base de datos | La base de datos que contiene el catálogo | Base de datos |
+| Colección | `peliculas` | Tabla |
+| Documento | Una película | Fila |
+| Campo | `titulo`, `anio` o `actores` | Columna |
 
-📂 **Estructura básica**
+## Arrays y campos opcionales
 
-| Concepto       | Equivalente en BD relacional | Descripción                                      |
-|----------------|------------------------------|--------------------------------------------------|
-| **Base de datos** | Base de datos                | Conjunto de colecciones.                         |
-| **Colección**     | Tabla                       | Agrupación de documentos relacionados.           |
-| **Documento**     | Fila (registro)             | Unidad básica de almacenamiento. Es un objeto JSON. |
-| **Campo**         | Columna                    | Atributo dentro del documento.                   |
+Usaremos el [catálogo de películas](peliculas.json) para aprender cómo organiza MongoDB los datos. El fichero contiene un array de objetos JSON. Al cargarlo, cada objeto se guarda como un documento BSON de la colección `peliculas`.
 
-!!!Tip "Ejemplo de estructura flexible"
-    Veamos algunos **ejemplos** de documentos JSON para guardar la información de **libros y autores**.
+Cada documento es una **estructura flexible**, parecida a un objeto de programación, donde los datos se organizan en pares **clave–valor**. Esta flexibilidad permite que cada **documento** tenga una estructura diferente. Por ejemplo, podemos añadir un campo a una película sin tener que modificar todos los documentos de la colección.
 
-Dependiendo de cómo se deba acceder a la información, podemos plantearnos guardar los libros con sus autores, o guardar los autores con sus libros.
-Incluso podríamos guardar ambas versiones, para poder acceder a los datos de todas las formas posibles, aunque eso implique duplicar la información.
+Estos dos objetos abreviados proceden del catálogo.
 
-De la primera manera, guardando los libros junto con su autor, podríamos tener documentos con esta estructura, que se podrían guardar en una colección llamada **Libros**:
+```json
+[
+  {
+    "titulo": "La chica terrible",
+    "tituloOriginal": "The nasty girl",
+    "anio": 1990,
+    "actores": ["Lena Stolze", "Hans-Reinhard Müller", "Monika Baumgartner"]
+  },
+  {
+    "titulo": "Bigas x Bigas",
+    "anio": 2017
+  }
+]
+```
 
+En la primera película, `actores` guarda una lista de nombres dentro del propio documento.
 
-    {  
-        _id:101,  
-        titol:"El secret de Khadrell",  
-        autor: {  
-        nom:"Pep",  
-        cognoms:"Castellano Puchol",  
-        any_naixement:1960  
-        },  
-        isbn:"84-95620-72-3"  
-    },  
-    {  
-        _id:102,  
-        titol:"L'Ombra del Vent",  
-        autor: {  
-        nom:"Carlos",  
-        cognoms:"Ruiz Zafon",  
-        pais:"Espanya"  
-        },  
-        pagines:490,  
-        editorial:"Planeta"  
-    }
+En el catálogo, `Bigas x Bigas` carece de `actores` y `tituloOriginal`. Un campo ausente queda fuera del documento. Un campo con `null` está presente con valor nulo. Un campo con `[]` está presente y contiene una lista vacía. Decide cuál de las tres situaciones quieres representar al modelar los datos.
 
-Observa cómo los objetos no tienen por qué tener la misma estructura.
-La forma de acceder al nombre de un autor sería la siguiente:
-**objeto.autor.nombre**
+## Dos formas de organizar la información
 
-Una manera alternativa de guardar la información, como habíamos comentado antes, sería organizarla por autores, junto con sus libros.
-De este modo, podríamos ir completando la colección **Autores** con uno o más documentos de este estilo:   
+El mismo dato se puede organizar de distintas formas según cómo lo consulta la aplicación. Veamos dos maneras de guardar la relación entre una película y su reparto.
 
-    {  
-        _id: 201,  
-        nom:"Pep",  
-        cognoms:"Castellano Puchol",  
-        any_naixement:1960,  
-        llibres: [  
-        {  
-        titol:"El secret de Khadrell",  
-        isbn:"84-95620-72-3"  
-        },  
-        {  
-        titol:"Habitació 502",  
-        editorial:"Tabarca"  
-        }  
-    ]  
-    },  
-    {  
-        _id:202,  
-        nom:"Carlos",  
-        cognoms:"Ruiz Zafon",  
-        pais:"Espanya",  
-        llibres: [  
-        {  
-            titol:"L'Ombra del Vent",  
-            pagines:490,  
-            editorial:"Planeta"  
-        }  
-    ]  
-    }
+### Una película por documento
 
-Observa cómo, para un autor, ahora tenemos un array (los corchetes: [ ]) con sus libros.
+Es el modelo del catálogo. La colección `peliculas` guarda el reparto como una lista dentro de cada película. Si la pantalla principal es la ficha de una película, puedes leer su título, año y reparto en el mismo documento.
 
-!!!Tip "¿Cuál de las dos formas es mejor para guardar la información?"
-    Pues depende del tipo de acceso que se vaya a realizar a los datos.
-    La mejor opción será probablemente aquella que, según las consultas que se necesiten hacer, devuelva la información de forma más rápida.    
+Para ilustrar la relación, añadimos en el ejemplo una película ficticia, *El último pase*, con Lena Stolze en el reparto.
+
+```json
+[
+  {
+    "titulo": "La chica terrible",
+    "anio": 1990,
+    "actores": ["Lena Stolze", "Hans-Reinhard Müller", "Monika Baumgartner"]
+  },
+  {
+    "titulo": "El último pase",
+    "anio": 1992,
+    "actores": ["Lena Stolze"]
+  }
+]
+```
+
+### Un intérprete por documento
+
+Si la pantalla principal muestra la ficha de un intérprete y su filmografía, podríamos crear una colección `interpretes`. Cada documento incluiría un array de objetos con los datos básicos de sus películas. Al reorganizar el ejemplo anterior, Lena Stolze tiene dos películas en su documento y Monika Baumgartner tiene una.
+
+```json
+[
+  {
+    "nombre": "Lena Stolze",
+    "peliculas": [
+      { "titulo": "La chica terrible", "anio": 1990 },
+      { "titulo": "El último pase", "anio": 1992 }
+    ]
+  },
+  {
+    "nombre": "Monika Baumgartner",
+    "peliculas": [
+      { "titulo": "La chica terrible", "anio": 1990 }
+    ]
+  }
+]
+```
+
+| Si necesitas consultar con frecuencia… | Modelo que facilita esa lectura |
+|---|---|
+| Una película y todos los nombres de su reparto | Un documento por película |
+| Un intérprete y los títulos de su filmografía | Un documento por intérprete |
+
+Si guardas ambas vistas, una corrección del título de la película tendría que aplicarse tanto en su ficha como en las filmografías que la contienen. Si necesitas mantener fichas independientes de películas e intérpretes, puedes relacionarlas mediante identificadores. Veremos esa opción en [Colecciones](colecciones.md).
+
+## Identificar con _id
+
+Cada documento de la colección `peliculas` tiene un campo `_id` único que cumple la función de clave primaria. Como el fichero del catálogo no incluye ese campo, al insertar los documentos se genera un `ObjectId` para cada película. También puedes proporcionar un identificador propio, por ejemplo un código de catálogo, siempre que sea único en la colección. [Documentos en MongoDB](https://www.mongodb.com/docs/manual/core/document/#the-id-field).
+
+Continúa con [JSON y BSON](json.md) para ver cómo se representa ese identificador en un fichero.

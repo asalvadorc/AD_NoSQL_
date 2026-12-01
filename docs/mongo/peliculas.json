@@ -1,11 +1,148 @@
-[{ "titol" : "La noia terrible", "titol_or" : "The nasty girl", "director" : "Michael Verhoeven", "genere" : "Drama", "durada" : 93, "any" : 1990, "actors" : [ "Lena Stolze", "Hans-Reinhard Müller", "Monika Baumgartner" ], "sinopsi" : "Una noia alemanya que viu a Passau inicia una investigació a la recerca de la veritat històrica de l'actuació de diverses institucions públiques de la ciutat i també dels seus habitants durant l'època nazi." },
-{ "titol" : "Hardcore", "director" : "Paul Schrader", "genere" : "Comedia Romántica", "durada" : 109, "any" : 1979, "actors" : [ "Peter Boyle", "George C. Scott", "Season Hubley" ], "sinopsi" : "Un home profundament religiós contracta un detectiu perquè busqui la seva filla desapareguda. Quan la reconeix en una pel·lícula pornogràfica, decideix endinsar-se en el món del sexe." },
-{ "titol" : "Adieu Philippine", "director" : "Jacques Rozier", "genere" : "Comèdia dramàtica", "durada" : 106, "any" : 1962, "actors" : [ "Jean-Claude Aimini", "Daniel Descamps", "Stefania Sabatini" ], "sinopsi" : "París, 1960. El Michel ha de partir aviat cap a Algèria per complir el seu servei militar. Mentrestant, treballa com a operador de càmera a la televisió, ocupació que li serveix per lligar amb noies. Així aconsegueix seduir la Juliette i la Liliane, dues amigues inseparables. Les noies intenten ajudar-lo a escapar del servei militar i centrar-se en el cinema, sense saber amb certesa amb quina de les dues es quedarà." },
-{ "titol" : "Obsessió", "director" : "Brian De Palma", "genere" : "Comedia Romántica", "durada" : 98, "any" : 1976, "actors" : [ "Cliff Robertson", "Geneviève Bujold", "John Lithgow", "Wanda Blackman", "Patrick McNamara" ], "sinopsi" : "Michael Courtlan, un important home de negocis de Nova Orleans, perd la dona i la filla en un segrest. Setze anys després, durant un viatge per Itàlia, coneix una jove dona idèntica a la seva difunta esposa." },
-{ "titol" : "Bigas x Bigas", "director" : "Santiago Garrido", "genere" : "Documental", "durada" : 83, "any" : 2017, "sinopsi" : "Al llarg de la seva vida, Bigas Luna va conrear l'immens desig de fer una pel·lícula verista: rodar algú sense guió i sense cap tipus de parafernàlia, mostrant el personatge en tota la seva puresa. Probablement això va ser el que el va impulsar a captar la realitat que l'envoltava mitjançant un vídeo-diari. Un quadre format per diferents escenes úniques de la seva vida. Més de 500 cintes, diversos vídeos, textos pictòrics i arxius d'àudio pels quals desfilen escenes familiars, reflexions íntimes i xerrades còmplices amb actors i amics." },
-{ "titol" : "Lo que de verdad importa", "director" : "Paco Arango", "genere" : "Comèdia", "durada" : 107, "any" : 2017, "actors" : [ "Jonathan Pryce", "Oliver Jackson-Cohen", "Jorge García", "Camila Luddington", "Kaitlyn Bernard" ], "sinopsi" : "Explica la història de l'Alec, un enginyer mecànic anglès incapaç de posar en ordre la seva vida. Quan la seva botiga de reparació d'aparells electrònics està a punt de fer fallida, un familiar que mai va saber que tenia s'ofereix a solucionar els seus problemes a canvi que es traslladi un any a Nova Escòcia, al Canadà, el lloc d'origen dels seus avantpassats. Un cop hi arriba, al seu voltant comencen a succeir les coses més incomprensibles." },
-{ "titol" : "Hedi", "director" : "Mohamed Attia", "genere" : "Drama", "durada" : 88, "any" : 2017, "actors" : [ "Majd Mastoura", "Rym Messaoud", "Sabah Bouzouita", "Hakim Boumessoudi", "Omnia Ghali" ], "sinopsi" : "El Hedi és un noi senzill: no parla molt, no té molt de caràcter i no espera massa d'una vida que ja té traçada. Indiferent davant tot el que l'envolta, accepta les coses com es presenten: deixa que la seva mare, autoritària i abassegadora, organitzi el seu casament amb la Khedija; que el seu cap l'enviï a Mahdia la setmana de les seves noces, i que el seu germà gran Ahmed, que ha vingut de França per a l'enllaç, li digui com ha de comportar-se. A Mahdia coneix la Rym, una animadora d'un hotel de platja en què cada vegada hi ha menys turistes. El Hedi se sent atret per la seva despreocupació i llibertat, i acaben tenint una aventura apassionada. Però els preparatius per al casament segueixen el seu curs, i el Hedi ha de triar." },
-{ "titol" : "Jackie", "director" : "Pablo Larraín", "genere" : "Drama", "durada" : 99, "any" : 2017, "actors" : [ "Natalie Portman", "John Hurt", "Billy Crudup", "Peter Sarsgaard", "Greta Gerwig" ], "sinopsi" : "Drama centrat en la figura de la senyora Kennedy durant els quatre dies següents al famós assassinat del seu marit, el president dels EUA. S'hi mostra l'impacte que va causar el tràgic succés en la seva dona, Jaqueline Kennedy, així com les repercussions públiques i privades que aquesta va patir en la seva vida." },
-{ "titol" : "La Gran Muralla", "director" : "Zhang Yimou", "genere" : "Thriller", "durada" : 103, "any" : 2017, "actors" : [ "Matt Damon", "Willem Dafoe", "Hanyu Zhang", "Pedro Pascal", "Tian Jing" ], "sinopsi" : "Narra la història d'una força d'elit que lliura una última batalla per la humanitat a la Gran Muralla, la construcció més emblemàtica de la Terra." },
-{ "titol" : "Savva, el cor del guerrer", "director" : "Maksim Fadeev", "genere" : "Animació", "durada" : 95, "any" : 2015, "sinopsi" : "En plena nit segresten la mare del Savva i el noi no pararà fins a trobar-la. Pel camí fa una colla d'amics i d'enemics i esbrina que està predestinat a salvar el món." },
-{ "titol" : "El olivo", "director" : "Icíar Bollaín", "genere" : "Drama", "durada" : 98, "any" : 2016, "actors" : [ "Javier Gutiérrez", "Anna Castillo", "Pep Ambròs", "Manuel Cucala", "Miguel Aladrén" ], "sinopsi" : "L'Alma té 20 anys i treballa en una granja de pollastres en un poble de l'interior de Castelló. El seu avi, que per estranya sorpresa de la seva família va deixar de parlar fa anys, és la persona que més li importa en aquest món. Ara que ha decidit deixar de menjar també, l'Alma s'obsessiona amb què l'únic que pot fer tornar al seu avi al seu estat natural és recuperar l'olivera mil·lenària que la família va vendre contra la seva voluntat fa 12 anys. Sense un pla i gairebé sense diners, l'Alma embarca al seu oncle Alcachofa, de 45 anys, arruïnat per la crisi, al seu company de treball Rafa, a les seves amigues la Wiki i l'Adelle i a tot el seu poble, en una empresa impossible: recuperar la monumental olivera, replantada en algun lloc d'Europa, i portar-la de tornada a la masia familiar." }]
+[
+  {
+    "titulo": "La chica terrible",
+    "tituloOriginal": "The nasty girl",
+    "director": "Michael Verhoeven",
+    "genero": "Drama",
+    "duracion": 93,
+    "anio": 1990,
+    "actores": [
+      "Lena Stolze",
+      "Hans-Reinhard Müller",
+      "Monika Baumgartner"
+    ],
+    "sinopsis": "Una joven alemana que vive en Passau investiga cómo actuaron varias instituciones públicas de la ciudad y sus habitantes durante la época nazi."
+  },
+  {
+    "titulo": "Hardcore",
+    "director": "Paul Schrader",
+    "genero": "Comedia romántica",
+    "duracion": 109,
+    "anio": 1979,
+    "actores": [
+      "Peter Boyle",
+      "George C. Scott",
+      "Season Hubley"
+    ],
+    "sinopsis": "Un hombre profundamente religioso contrata a un detective para encontrar a su hija desaparecida. Cuando la reconoce en una película pornográfica, decide adentrarse en ese mundo."
+  },
+  {
+    "titulo": "Adieu Philippine",
+    "director": "Jacques Rozier",
+    "genero": "Comedia dramática",
+    "duracion": 106,
+    "anio": 1962,
+    "actores": [
+      "Jean-Claude Aimini",
+      "Daniel Descamps",
+      "Stefania Sabatini"
+    ],
+    "sinopsis": "París, 1960. Michel está a punto de partir hacia Argelia para cumplir el servicio militar. Mientras trabaja como operador de cámara en televisión, conoce a Juliette y Liliane, dos amigas inseparables. Ellas intentan ayudarle a eludir el servicio y dedicarse al cine, sin saber con cuál de las dos se quedará."
+  },
+  {
+    "titulo": "Obsesión",
+    "director": "Brian De Palma",
+    "genero": "Comedia romántica",
+    "duracion": 98,
+    "anio": 1976,
+    "actores": [
+      "Cliff Robertson",
+      "Geneviève Bujold",
+      "John Lithgow",
+      "Wanda Blackman",
+      "Patrick McNamara"
+    ],
+    "sinopsis": "Michael Courtlan, un importante hombre de negocios de Nueva Orleans, pierde a su mujer y a su hija en un secuestro. Dieciséis años después, durante un viaje por Italia, conoce a una joven idéntica a su difunta esposa."
+  },
+  {
+    "titulo": "Bigas x Bigas",
+    "director": "Santiago Garrido",
+    "genero": "Documental",
+    "duracion": 83,
+    "anio": 2017,
+    "sinopsis": "Bigas Luna soñaba con rodar una película que mostrara a una persona en toda su autenticidad, sin guion ni artificios. Su diario audiovisual reúne más de quinientas cintas, vídeos, textos pictóricos y grabaciones de audio con escenas familiares, reflexiones íntimas y conversaciones con actores y amigos."
+  },
+  {
+    "titulo": "Lo que de verdad importa",
+    "director": "Paco Arango",
+    "genero": "Comedia",
+    "duracion": 107,
+    "anio": 2017,
+    "actores": [
+      "Jonathan Pryce",
+      "Oliver Jackson-Cohen",
+      "Jorge García",
+      "Camila Luddington",
+      "Kaitlyn Bernard"
+    ],
+    "sinopsis": "Alec, un ingeniero mecánico inglés, está a punto de perder su tienda de reparación de aparatos electrónicos. Un familiar cuya existencia desconocía se ofrece a resolver sus problemas si se muda durante un año a Nueva Escocia, la tierra de sus antepasados. Al llegar, empiezan a suceder cosas inexplicables."
+  },
+  {
+    "titulo": "Hedi",
+    "director": "Mohamed Attia",
+    "genero": "Drama",
+    "duracion": 88,
+    "anio": 2017,
+    "actores": [
+      "Majd Mastoura",
+      "Rym Messaoud",
+      "Sabah Bouzouita",
+      "Hakim Boumessoudi",
+      "Omnia Ghali"
+    ],
+    "sinopsis": "Hedi lleva una vida marcada por los planes de los demás. Su madre organiza su boda con Khedija, su jefe lo envía a Mahdia la semana del enlace y su hermano mayor Ahmed le dice cómo debe comportarse. En Mahdia conoce a Rym, animadora de un hotel de playa, y su libertad le fascina. Mientras avanzan los preparativos de la boda, Hedi debe elegir."
+  },
+  {
+    "titulo": "Jackie",
+    "director": "Pablo Larraín",
+    "genero": "Drama",
+    "duracion": 99,
+    "anio": 2017,
+    "actores": [
+      "Natalie Portman",
+      "John Hurt",
+      "Billy Crudup",
+      "Peter Sarsgaard",
+      "Greta Gerwig"
+    ],
+    "sinopsis": "La película sigue a Jacqueline Kennedy durante los cuatro días posteriores al asesinato de su marido, el presidente de Estados Unidos. Muestra el impacto del suceso y sus consecuencias en la vida pública y privada de la primera dama."
+  },
+  {
+    "titulo": "La Gran Muralla",
+    "director": "Zhang Yimou",
+    "genero": "Suspense",
+    "duracion": 103,
+    "anio": 2017,
+    "actores": [
+      "Matt Damon",
+      "Willem Dafoe",
+      "Hanyu Zhang",
+      "Pedro Pascal",
+      "Tian Jing"
+    ],
+    "sinopsis": "Una fuerza de élite libra una última batalla por la humanidad en la Gran Muralla, la construcción más emblemática de la Tierra."
+  },
+  {
+    "titulo": "Savva, el corazón del guerrero",
+    "director": "Maksim Fadeev",
+    "genero": "Animación",
+    "duracion": 95,
+    "anio": 2015,
+    "sinopsis": "Una noche secuestran a la madre de Savva. El chico emprende su búsqueda, hace amigos y enemigos por el camino y descubre que está destinado a salvar el mundo."
+  },
+  {
+    "titulo": "El olivo",
+    "director": "Icíar Bollaín",
+    "genero": "Drama",
+    "duracion": 98,
+    "anio": 2016,
+    "actores": [
+      "Javier Gutiérrez",
+      "Anna Castillo",
+      "Pep Ambròs",
+      "Manuel Cucala",
+      "Miguel Aladrén"
+    ],
+    "sinopsis": "Alma tiene veinte años y trabaja en una granja de pollos en un pueblo del interior de Castellón. Su abuelo dejó de hablar hace años y ahora también ha dejado de comer. Alma cree que solo podrá ayudarlo si recupera el olivo milenario que la familia vendió contra su voluntad doce años atrás. Sin apenas dinero ni un plan, embarca a su tío Alcachofa, a su compañero Rafa, a sus amigas Wiki y Adelle y a todo el pueblo en la búsqueda del árbol por Europa."
+  }
+]

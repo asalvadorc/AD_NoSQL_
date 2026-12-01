@@ -23,7 +23,7 @@ Debes crear **al menos 3 colecciones** relacionadas mediante **referencias**. La
 
 ### 3. Operaciones en Kotlin
 
-Trabajarás con **Kotlin + KMongo** (y Jackson para leer JSON) para implementar:
+Trabajarás con el [driver oficial síncrono de Kotlin](conexion.md). Puedes seguir el [ejemplo de carga de varias colecciones](colecciones.md#desde-kotlin) para leer los archivos JSON. Implementa:
 
 - Insertar varios documentos en una colección.
 - Mostrar todos los documentos almacenados.

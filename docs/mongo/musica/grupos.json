@@ -1,0 +1,14 @@
+[
+  {
+    "_id": "grupo1",
+    "nombre": "The Beatles",
+    "anioCreacion": 1960,
+    "estilo_id": "estilo1"
+  },
+  {
+    "_id": "grupo2",
+    "nombre": "Queen",
+    "anioCreacion": 1970,
+    "estilo_id": "estilo2"
+  }
+]

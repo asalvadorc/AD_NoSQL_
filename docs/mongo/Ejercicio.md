@@ -12,7 +12,7 @@ Por ejemplo, si te llamas Maria Pérez, tu base de datos se llamará **bd_mariap
 
 ### 2. Opeaciones en Kotlin
 
-Trabajarás con **Kotlin y KMongo** para realizar operaciones CRUD (crear, leer, actualizar y eliminar) y una consulta avanzada utilizando el método **aggregate()**.
+Trabajarás con el [driver oficial síncrono de Kotlin](conexion.md) para realizar operaciones CRUD (crear, leer, actualizar y eliminar) y una consulta de agregación con `aggregate()`.
 
 Crea también una colección principal. Puedes elegir el tema que más te guste, por ejemplo: productos, libros, peliculas, alumnos, clientes...
 
@@ -57,4 +57,3 @@ Sube un archivo .zip con:
 | **Código y documentación** | 2 |
 | **Control de errores** | 1 |
 | **Puntuación total** | **10** |
-    

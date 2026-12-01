@@ -1,9 +1,36 @@
-# 🔹 RA5. Desarrolla aplicaciones que gestionan la información almacenada en bases de datos documentales nativas evaluando y utilizando clases específicas
+---
+hide:
+  - toc
+---
 
-| Criterio de Evaluación | Contenidos Asociados |
-|------------------------|----------------------|
-| a) Se han valorado las ventajas e inconvenientes de utilizar bases de datos documentales nativas. | - Definición de base de datos documental (orientada a documentos).<br> - Comparativa frente a bases de datos relacionales: rendimiento, escalabilidad, flexibilidad del esquema.<br> - Ventajas: almacenamiento de datos semiestructurados (JSON, BSON), escalabilidad horizontal, alta disponibilidad.<br> - Inconvenientes: falta de integridad referencial, consistencia eventual, menor madurez en algunos entornos. |
-| b) Se ha establecido la conexión con la base de datos. | - Conectores y drivers para bases de datos como MongoDB (MongoDB Java Driver, KMongo).<br> - Configuración de la URI de conexión.<br> - Gestión de clientes y sesiones.<br> - Buenas prácticas de conexión y cierre de recursos. |
-| c) Se han desarrollado aplicaciones que efectúan consultas sobre el contenido de la base de datos. | - Uso de consultas simples y complejas en MongoDB (filtros, proyecciones, operadores lógicos, agregaciones).<br> - Librerías de acceso desde Kotlin (KMongo, MongoDB Java Driver).<br> - Ejecución de búsquedas por campo, rango y patrón. |
-| d) Se han añadido y eliminado colecciones de la base de datos. | - Creación dinámica de colecciones.<br> - Eliminación de colecciones y sus implicaciones.<br> - Comprobación de existencia previa.<br> - Operaciones de administración desde el código. |
-| e) Se han desarrollado aplicaciones para añadir, modificar y eliminar documentos de la base de datos. | - Inserción de documentos JSON/BSON.<br> - Actualización completa y parcial (updateOne, updateMany).<br> - Eliminación de documentos (deleteOne, deleteMany).<br> - Uso de data classes de Kotlin para representar documentos.<br> - Serialización y deserialización de objetos. |
+# Resultados de aprendizaje y criterios de evaluación
+
+El [T7. MongoDB](Introduccion.md) trabaja el **RA 5** mediante consultas y operaciones sobre documentos desde `mongosh` y Kotlin. El [T8. Componentes con Spring y MongoDB](spring-mongo/index.md) retoma esas operaciones y trabaja el **RA 6** al integrarlas en una API REST con Spring Boot. El proyecto final parte del segundo ejercicio de MongoDB.
+
+## RA 5. Desarrolla aplicaciones que gestionan la información almacenada en bases de datos documentales nativas evaluando y utilizando clases específicas
+
+**Criterios de evaluación del RA 5**
+
+| Letra | Criterio de evaluación | Tema | Contenido didáctico |
+|:---:|---|---|---|
+| a) | Se han valorado las ventajas e inconvenientes de utilizar bases de datos documentales nativas. | T7 · Bases de datos documentales | Comparación con el modelo relacional, estructura flexible y almacenamiento en JSON y BSON. |
+| b) | Se ha establecido la conexión con la base de datos. | T7 · Instalación y acceso desde Kotlin | Conexión mediante URI, comprobación con `ping` y cierre de recursos con el driver oficial síncrono de Kotlin. |
+| c) | Se han desarrollado aplicaciones que efectúan consultas sobre el contenido de la base de datos. | T7 · Comandos y acceso desde Kotlin | Filtros, proyecciones, ordenación y agregaciones. |
+| d) | Se han añadido y eliminado colecciones de la base de datos. | T7 · Comandos y colecciones | Creación, comprobación y eliminación de colecciones. |
+| e) | Se han desarrollado aplicaciones para añadir, modificar y eliminar documentos de la base de datos. | T7 · Ejercicios de MongoDB | Inserción, actualización y borrado de documentos. Uso de clases de datos de Kotlin para representarlos. |
+
+## RA 6. Programa componentes de acceso a datos identificando las características que debe poseer un componente y utilizando herramientas de desarrollo
+
+El T8 aplica a MongoDB la separación entre repositorio, servicio y controlador que el alumnado ya utilizó con Spring Data JPA.
+
+**Criterios de evaluación del RA 6**
+
+| Letra | Criterio de evaluación | Tema | Contenido didáctico |
+|:---:|---|---|---|
+| a) | Se han valorado las ventajas e inconvenientes de utilizar programación orientada a componentes. | T8 · Servicios y API REST | Reutilización y mantenimiento al separar responsabilidades. Coste de coordinar las capas y sus dependencias. |
+| b) | Se han identificado herramientas de desarrollo de componentes. | T8 · Conexión y modelo documental | Spring Boot, Spring Web y Spring Data MongoDB. |
+| g) | Se han programado componentes que gestionan información almacenada en una base de datos documental nativa. | T8 · Repositorios, consultas y agregaciones | Mapeo de documentos, CRUD con `MongoRepository`, consultas y agregaciones, y actualizaciones parciales con `MongoTemplate`. |
+| h) | Se han probado y documentado los componentes desarrollados. | T8 · Proyecto final | Comprobación de la API con Postman o un fichero HTTP. Documentación del arranque y de la carga de datos. |
+| i) | Se han integrado los componentes desarrollados en aplicaciones. | T8 · Proyecto final | Integración de repositorios, servicios, DTO y controladores en una API REST con Spring Boot. |
+
+Referencia de los resultados de aprendizaje y criterios. [Real Decreto 405/2023, módulo profesional Acceso a datos (0486)](https://www.boe.es/eli/es/rd/2023/05/29/405).
