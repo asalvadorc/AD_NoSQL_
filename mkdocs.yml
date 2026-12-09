@@ -92,14 +92,14 @@ nav:
   - 🔹RA y CE: RA_CE.md
   - 🔹Guía de estudio: Guia_estudio.md
 - T7. MongoDB:
-  - 🔹Bases de datos documentales: Introduccion.md
-  - 🔹Modelo documental: mongo/Mongo.md
+  - 🔹Introducción a las bases documentales: Introduccion.md
+  - 🔹Modelo documental de MongoDB: mongo/Mongo.md
   - 🔹JSON y BSON: mongo/json.md
   - 🔹Instalación: mongo/instalacion.md
-  - 🔹Comandos: mongo/comandos.md
-  - 🔹Desde Kotlin: mongo/conexion.md
+  - 🔹Comandos en mongosh: mongo/comandos.md
+  - 🔹MongoDB desde Kotlin: mongo/conexion.md
   - 📝Ejercicio obligatorio 1: mongo/Ejercicio.md
-  - 🔹Colecciones: mongo/colecciones.md
+  - 🔹Relaciones entre colecciones: mongo/colecciones.md
   - 📝Ejercicio obligatorio 2: mongo/Ejercicio2.md
 - T8. Componentes con Spring y MongoDB:
   - spring-mongo/index.md

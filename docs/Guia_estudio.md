@@ -9,12 +9,12 @@ Empieza consultando documentos desde `mongosh`. Después traslada las operacione
 | 1 | [Bases de datos documentales](Introduccion.md), [modelo documental](mongo/Mongo.md) y [JSON y BSON](mongo/json.md) | Comparar el modelo documental con el relacional e identificar `_id`, arrays y campos opcionales en el catálogo de películas. |
 | 2 | [Instalación](mongo/instalacion.md) y [comandos](mongo/comandos.md) | Conectar con `mongosh`, gestionar colecciones y consultar, modificar y agregar documentos. |
 | 3 | [Acceso desde Kotlin](mongo/conexion.md) y [ejercicio obligatorio 1](mongo/Ejercicio.md) | Conectar una aplicación Kotlin y realizar operaciones CRUD y una agregación. |
-| 4 | [Colecciones](mongo/colecciones.md) y [ejercicio obligatorio 2](mongo/Ejercicio2.md) | Elegir entre documentos embebidos y referencias y consultar varias colecciones con `$lookup`. |
+| 4 | [Relaciones entre colecciones](mongo/colecciones.md) y [ejercicio obligatorio 2](mongo/Ejercicio2.md) | Ampliar el proyecto del primer ejercicio con una colección relacionada y consultar ambas con `$lookup`. |
 
 ### Comprobaciones durante el recorrido
 
 - Antes de pasar a Kotlin, comprueba que puedes conectarte a MongoDB, insertar un documento y recuperarlo con un filtro en `mongosh`.
-- Antes de cerrar el segundo ejercicio, verifica que los campos usados en la unión tienen tipos BSON compatibles y que la agregación devuelve el resultado esperado.
+- Antes de cerrar el segundo ejercicio, verifica que los campos utilizados en la unión tienen tipos BSON compatibles y que la agregación devuelve el resultado esperado.
 
 ## T8. Componentes con Spring y MongoDB
 

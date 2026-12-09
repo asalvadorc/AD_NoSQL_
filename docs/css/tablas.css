@@ -54,6 +54,32 @@
     word-break: normal;
 }
 
+.md-typeset .tabla-operaciones-documentos table {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.md-typeset .tabla-operaciones-documentos table :is(th, td):nth-child(n) {
+    min-width: 0;
+    width: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.md-typeset .tabla-operaciones-documentos table :is(th, td):first-child {
+    width: 28%;
+}
+
+.md-typeset .tabla-operaciones-documentos table :is(th, td).tabla-col-clave code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.md-typeset .rubrica-ejercicio-2 table th:last-child {
+    min-width: 5.5rem;
+}
+
 @media print {
     .md-typeset table[data-tabla-legible] :is(th, td).tabla-col-clave,
     .md-typeset table[data-tabla-legible] :is(th, td).tabla-col-clave :is(code, a, strong) {

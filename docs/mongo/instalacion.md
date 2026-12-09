@@ -1,6 +1,6 @@
 # Instalación de MongoDB
 
-En las prácticas usaremos **MongoDB Community Server** en el equipo local. El programa `mongod` es el servidor que almacena los documentos. **MongoDB Shell** (`mongosh`) es el cliente de terminal con el que nos conectaremos al servidor.
+En las prácticas utilizaremos **MongoDB Community Server** en el equipo local. El programa `mongod` es el servidor que almacena los documentos. **MongoDB Shell** (`mongosh`) es el cliente de terminal con el que nos conectaremos al servidor.
 
 Descarga una versión con soporte para tu sistema operativo y arquitectura. [Guías oficiales de instalación de Community Server](https://www.mongodb.com/docs/manual/administration/install-community/) · [MongoDB Shell](https://www.mongodb.com/try/download/shell){: target="_blank" rel="noopener noreferrer" } · [Ciclo de vida de MongoDB](https://www.mongodb.com/legal/support-policy/lifecycles).
 
@@ -23,7 +23,7 @@ New-Item -ItemType Directory -Force -Path $datosMongo | Out-Null
 .\mongod.exe --dbpath $datosMongo --bind_ip 127.0.0.1
 ```
 
-Deja abierta esa terminal mientras uses MongoDB.
+Deja abierta esa terminal mientras utilices MongoDB.
 
 ## Linux
 
@@ -38,7 +38,7 @@ mkdir -p "$HOME/mongodb-data"
 ./bin/mongod --dbpath "$HOME/mongodb-data" --bind_ip 127.0.0.1
 ```
 
-`--dbpath` indica dónde se guardarán los datos. El comando usa una carpeta de tu usuario, que puedes crear sin permisos de administración. Deja abierta esa terminal mientras uses MongoDB.
+`--dbpath` indica dónde se guardarán los datos. El comando utiliza una carpeta de tu usuario, que puedes crear sin permisos de administración. Deja abierta esa terminal mientras utilices MongoDB.
 
 Instala **MongoDB Shell** si aún no está disponible. Con el archivo `.tgz` de la shell, puedes ejecutarla desde la carpeta extraída como `./bin/mongosh` o añadir su carpeta `bin` al `PATH`. [Instalación oficial de mongosh](https://www.mongodb.com/docs/mongodb-shell/install/).
 
@@ -50,7 +50,7 @@ Con el servidor en marcha, abre otra terminal y ejecuta:
 mongosh "mongodb://127.0.0.1:27017"
 ```
 
-Si usas la shell extraída en Linux y su carpeta no está en el `PATH`, ejecuta el mismo comando desde la carpeta de la shell sustituyendo `mongosh` por `./bin/mongosh`.
+Si utilizas la shell extraída en Linux y su carpeta no está en el `PATH`, ejecuta el mismo comando desde la carpeta de la shell sustituyendo `mongosh` por `./bin/mongosh`.
 
 Ya dentro de `mongosh`, ejecuta:
 

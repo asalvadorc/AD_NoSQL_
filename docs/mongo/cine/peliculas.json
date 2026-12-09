@@ -1,0 +1,25 @@
+[
+  {
+    "_id": "pelicula1",
+    "titulo": "La chica terrible",
+    "anio": 1990,
+    "actor_ids": [
+      "actor1",
+      "actor2"
+    ]
+  },
+  {
+    "_id": "pelicula2",
+    "titulo": "Hedi",
+    "anio": 2017,
+    "actor_ids": [
+      "actor3"
+    ]
+  },
+  {
+    "_id": "pelicula3",
+    "titulo": "Bigas x Bigas",
+    "anio": 2017,
+    "actor_ids": []
+  }
+]

@@ -1,10 +1,10 @@
 # Conexión y modelo documental
 
-Usaremos Kotlin, Maven y JDK 21, como en el proyecto anterior. En Spring Initializr selecciona **Spring Web** y **Spring Data MongoDB**. Conserva el módulo Jackson para Kotlin que genera el asistente, ya que el controlador recibe sus DTO desde JSON. Coloca los ejemplos en el paquete de la clase principal generada, de modo que Spring pueda registrar el repositorio, el servicio y el controlador.
+Utilizaremos Kotlin, Maven y JDK 21, como en el proyecto anterior. En Spring Initializr selecciona **Spring Web** y **Spring Data MongoDB**. Conserva el módulo Jackson para Kotlin que genera el asistente, ya que el controlador recibe sus DTO desde JSON. Coloca los ejemplos en el paquete de la clase principal generada, de modo que Spring pueda registrar el repositorio, el servicio y el controlador.
 
 Trabajaremos con una base de datos local de prácticas llamada `peliculas_spring`. Descarga el [archivo de películas del tema anterior](../mongo/peliculas.json) e impórtalo desde el directorio donde lo guardaste. Ejecuta la importación una vez sobre una colección vacía. `mongoimport` forma parte de MongoDB Database Tools.
 
-Si ya importaste una versión anterior del catálogo, elige una base de datos para las prácticas nueva y usa ese mismo nombre en el comando de importación y en la URI de Spring. Así todos los documentos tendrán los nombres de campo actuales.
+Si ya importaste una versión anterior del catálogo, elige una base de datos para las prácticas nueva y utiliza ese mismo nombre en el comando de importación y en la URI de Spring. Así todos los documentos tendrán los nombres de campo actuales.
 
 ```bash
 mongoimport --uri mongodb://localhost:27017/peliculas_spring --collection peliculas --jsonArray --file peliculas.json
@@ -24,7 +24,7 @@ En `src/main/resources/application.properties` configura la clave que correspond
     spring.mongodb.uri=${MONGODB_URI:mongodb://localhost:27017/peliculas_spring}
     ```
 
-La variable de entorno `MONGODB_URI` permite usar otra conexión y mantener las credenciales fuera del código. [Configuración en Spring Boot 3.5](https://docs.spring.io/spring-boot/3.5/reference/data/nosql.html) · [Configuración en Spring Boot 4](https://docs.spring.io/spring-boot/4.0/reference/data/nosql.html).
+La variable de entorno `MONGODB_URI` permite utilizar otra conexión y mantener las credenciales fuera del código. [Configuración en Spring Boot 3.5](https://docs.spring.io/spring-boot/3.5/reference/data/nosql.html) · [Configuración en Spring Boot 4](https://docs.spring.io/spring-boot/4.0/reference/data/nosql.html).
 
 ## Mapear un documento
 

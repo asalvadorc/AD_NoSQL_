@@ -2,7 +2,7 @@
 
 Las bases de datos documentales nativas (como MongoDB, Redis o Firebase) almacenan información en forma de documentos, usualmente codificados en JSON, BSON o XML, en lugar de filas y columnas como en las bases de datos relacionales.
 
-Cada documento puede tener una estructura diferente, lo que permite mayor flexibilidad y agilidad en el desarrollo. En este tema usaremos el [catálogo de películas](mongo/peliculas.json) para ver cómo se traduce esa flexibilidad en el [modelo documental de MongoDB](mongo/Mongo.md).
+Cada documento puede tener una estructura diferente, lo que permite mayor flexibilidad y agilidad en el desarrollo. En este tema utilizaremos el [catálogo de películas](mongo/peliculas.json) para ver cómo se traduce esa flexibilidad en el [modelo documental de MongoDB](mongo/Mongo.md).
 
 Sin embargo, si el dominio de la aplicación tiene muchas relaciones fuertes entre entidades y se necesita garantizar una integridad referencial estricta, una base de datos relacional puede ser más adecuada.
 

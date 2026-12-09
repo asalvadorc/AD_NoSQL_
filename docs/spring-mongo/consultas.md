@@ -22,7 +22,7 @@ interface PeliculaRepository : MongoRepository<Pelicula, String> {
 data class TotalPorGenero(val genero: String, val total: Long)
 ```
 
-La consulta derivada filtra por `genero` y ordena por `anio`. Devuelve las películas cuyo género coincide exactamente con el argumento. En la agregación se usan las etapas de MongoDB: `$group` cuenta los documentos de cada género, `$project` da forma al resultado y `$sort` ordena los totales.
+La consulta derivada filtra por `genero` y ordena por `anio`. Devuelve las películas cuyo género coincide exactamente con el argumento. En la agregación se utilizan las etapas de MongoDB: `$group` cuenta los documentos de cada género, `$project` da forma al resultado y `$sort` ordena los totales.
 
 Localiza una película cuyo género sea `Drama` y compara los resultados de la API con estas consultas en `mongosh`.
 
@@ -36,4 +36,4 @@ db.peliculas.aggregate([
 ])
 ```
 
-El repositorio cubre el CRUD habitual. Para una modificación parcial como cambiar el género de una película, usaremos `MongoTemplate` para ejecutar un `$set` sobre el documento. [Consultas de repositorio en Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/reference/mongodb/repositories/query-methods.html).
+El repositorio cubre el CRUD habitual. Para una modificación parcial como cambiar el género de una película, utilizaremos `MongoTemplate` para ejecutar un `$set` sobre el documento. [Consultas de repositorio en Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/reference/mongodb/repositories/query-methods.html).

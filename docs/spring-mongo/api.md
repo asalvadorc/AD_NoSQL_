@@ -1,6 +1,6 @@
 # Servicios y API REST
 
-El controlador recibe peticiones y devuelve respuestas HTTP. El servicio reúne los accesos al repositorio y a `MongoTemplate`. Usaremos un DTO para el alta, otro para el cambio de género y un tercero para devolver el identificador, el título, el género y el año.
+El controlador recibe peticiones y devuelve respuestas HTTP. El servicio reúne los accesos al repositorio y a `MongoTemplate`. Utilizaremos un DTO para el alta, otro para el cambio de género y un tercero para devolver el identificador, el título, el género y el año.
 
 ## Servicio y DTO
 
@@ -114,7 +114,7 @@ class PeliculaController(private val servicio: PeliculaService) {
 
 ## Comprobaciones con Postman
 
-Arranca MongoDB y después la aplicación. Usa `http://localhost:8080` como URL base. Para las peticiones con cuerpo, selecciona **JSON**.
+Arranca MongoDB y después la aplicación. Utiliza `http://localhost:8080` como URL base. Para las peticiones con cuerpo, selecciona **JSON**.
 
 | Petición | Resultado esperado |
 | --- | --- |

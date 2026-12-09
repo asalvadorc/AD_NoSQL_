@@ -5,9 +5,9 @@ Convierte el [segundo ejercicio de MongoDB](../mongo/Ejercicio2.md) en una API R
 ## Requisitos
 
 1. Configura la conexión por URI y mapea los documentos de tu dominio. Explica qué datos están embebidos o referenciados y por qué.
-2. Usa `MongoRepository` para las operaciones sobre la colección principal. Implementa un listado con filtro y endpoints para crear, modificar y borrar documentos.
+2. Utiliza `MongoRepository` para las operaciones sobre la colección principal. Implementa un listado con filtro y endpoints para crear, modificar y borrar documentos.
 3. Expón una agregación del ejercicio anterior con `@Aggregation` o `MongoTemplate`. Si eliges la consulta entre colecciones, conserva el `$lookup` y comprueba el tipo BSON de los identificadores utilizados en la unión.
-4. Organiza el código en repositorios, servicios y controladores. Usa DTO para las peticiones y respuestas, valida los datos de entrada y devuelve un código HTTP adecuado cuando el documento que se intenta modificar no exista.
+4. Organiza el código en repositorios, servicios y controladores. Utiliza DTO para las peticiones y respuestas, valida los datos de entrada y devuelve un código HTTP adecuado cuando el documento que se intenta modificar no exista.
 
 ## Entrega
 

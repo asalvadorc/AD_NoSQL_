@@ -1,6 +1,6 @@
 # T8. Componentes con Spring y MongoDB
 
-En el tema anterior trabajaste con MongoDB desde `mongosh` y Kotlin. Ahora usarás esas mismas operaciones en una aplicación Spring Boot. Ya conoces los controladores REST, la inyección de dependencias, los servicios y los DTO del tema de Spring con bases de datos relacionales.
+En el tema anterior trabajaste con MongoDB desde `mongosh` y Kotlin. Ahora utilizarás esas mismas operaciones en una aplicación Spring Boot. Ya conoces los controladores REST, la inyección de dependencias, los servicios y los DTO del tema de Spring con bases de datos relacionales.
 
 | En el proyecto con PostgreSQL | En el catálogo con MongoDB |
 | --- | --- |

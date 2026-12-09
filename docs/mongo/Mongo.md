@@ -11,7 +11,7 @@ MongoDB es un sistema de gestión de bases de datos NoSQL **orientado a document
 
 ## Arrays y campos opcionales
 
-Usaremos el [catálogo de películas](peliculas.json) para aprender cómo organiza MongoDB los datos. El fichero contiene un array de objetos JSON. Al cargarlo, cada objeto se guarda como un documento BSON de la colección `peliculas`.
+Utilizaremos el [catálogo de películas](peliculas.json) para aprender cómo organiza MongoDB los datos. El fichero contiene un array de objetos JSON. Al cargarlo, cada objeto se guarda como un documento BSON de la colección `peliculas`.
 
 Cada documento es una **estructura flexible**, parecida a un objeto de programación, donde los datos se organizan en pares **clave–valor**. Esta flexibilidad permite que cada **documento** tenga una estructura diferente. Por ejemplo, podemos añadir un campo a una película sin tener que modificar todos los documentos de la colección.
 

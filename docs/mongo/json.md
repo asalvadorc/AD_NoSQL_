@@ -81,7 +81,7 @@ El [fichero del catálogo](peliculas.json) sigue esta estructura. Cada elemento 
 
 ## BSON y JSON extendido
 
-**JSON** es el formato de texto del fichero. **BSON** es el formato binario que usa MongoDB para almacenar los documentos y admite tipos adicionales, como `ObjectId` y fechas. [Tipos BSON](https://www.mongodb.com/docs/manual/reference/bson-types/).
+**JSON** es el formato de texto del fichero. **BSON** es el formato binario que utiliza MongoDB para almacenar los documentos y admite tipos adicionales, como `ObjectId` y fechas. [Tipos BSON](https://www.mongodb.com/docs/manual/reference/bson-types/).
 
 Si exportamos un documento como **JSON extendido de MongoDB**, el campo `$oid` conserva la información de que el valor es un `ObjectId`. El identificador del ejemplo es ilustrativo. Guardar únicamente los 24 caracteres como una cadena JSON representa un valor de tipo texto. [JSON extendido de MongoDB](https://www.mongodb.com/docs/manual/reference/mongodb-extended-json/).
 

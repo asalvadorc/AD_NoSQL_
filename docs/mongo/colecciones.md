@@ -1,485 +1,384 @@
-# 🔹Colecciones
+# Relaciones entre colecciones
 
-En los ejemplos vistos hasta ahora hemos trabajado con una única colección formada por varios documentos.
+Hasta ahora hemos trabajado con una colección de documentos. En [peliculas.json](peliculas.json) se guarda los nombres del reparto de actores en un array dentro de cada película. Si queremos que cada actor tenga su propia ficha y podamos consultar su filmografía, necesitamos representar la relación entre películas y actores.
 
-En bases de datos NoSQL, como MongoDB, es habitual trabajar con varias colecciones para organizar los datos de forma lógica. Aunque NoSQL no soporta joins como SQL, existen estrategias para relacionar colecciones:
+En bases de datos NoSQL, como MongoDB, es habitual trabajar con varias colecciones para organizar los datos de forma lógica. Aunque NoSQL no soporta joins como SQL, existen estrategias para relacionar colecciones: **Documentos embebidos** y **Referencias entre documentos**.
 
-1️⃣ **Referencias**:
+## Documentos embebidos
 
-En este enfoque, los documentos **almacenan solo referencias (IDs) de documentos en otras colecciones**.  
-Se usa cuando los datos son reutilizados en múltiples documentos o crecen mucho en tamaño.  
+**Embeber** significa guardar los datos relacionados dentro del mismo documento. La primera película de [peliculas.json](peliculas.json), *La chica terrible*, ya sigue este modelo. En este fragmento se ve cómo el campo `actores` contiene los nombres del reparto dentro de la propia película.
 
+```json
+{
+  "titulo": "La chica terrible",
+  "anio": 1990,
+  "actores": [
+    "Lena Stolze",
+    "Hans-Reinhard Müller",
+    "Monika Baumgartner"
+  ]
+}
+```
 
-**<u>Ejemplo</u>:** Cliente y Pedidos en colecciones separadas con referencia 
+Se utiliza cuando los datos relacionados se consultan juntos con frecuencia y su tamaño es acotado. Por ejemplo, al mostrar la ficha de una película, una sola lectura devuelve su título, año y reparto.
 
- **Colección `clientes`**
+## Referencias entre documentos
 
-    {
-      "_id": 1,
-      "nombre": "Juan",
-      "email": "juan@email.com",
+**Referenciar** significa guardar los datos en documentos separados y vincularlos mediante sus identificadores. En SQL reuniríamos esos datos con un `JOIN` entre tablas. En MongoDB, `$lookup` cumple una función similar al combinar documentos de distintas colecciones en una agregación.
+
+En la base de datos de prácticas **bd_cine** crearemos dos colecciones. **actores** contiene una ficha por intérprete. **peliculas** contiene una ficha por película, con un array **actor_ids** que guarda los identificadores de su reparto. Así se puede actualizar la ficha de un intérprete en un solo sitio, aunque aparezca en varias películas. Para la práctica utilizaremos una selección del reparto original.
+
+Ejecuta cada bloque por separado en la misma sesión de `mongosh`, sobre una base de datos vacía. Si ya existe `bd_cine` de una versión anterior, elige otro nombre.
+
+```javascript
+use bd_cine
+```
+
+#### Actores
+
+```javascript
+db.actores.insertMany([
+  { _id: "actor1", nombre: "Lena Stolze" },
+  { _id: "actor2", nombre: "Hans-Reinhard Müller" },
+  { _id: "actor3", nombre: "Majd Mastoura" }
+])
+```
+
+#### Películas
+
+```javascript
+db.peliculas.insertMany([
+  { _id: "pelicula1", titulo: "La chica terrible", anio: 1990, actor_ids: ["actor1", "actor2"] },
+  { _id: "pelicula2", titulo: "Hedi", anio: 2017, actor_ids: ["actor3"] },
+  { _id: "pelicula3", titulo: "Bigas x Bigas", anio: 2017, actor_ids: [] }
+])
+```
+
+El array de *La chica terrible* apunta a las fichas de Lena Stolze y Hans-Reinhard Müller.
+
+```javascript
+show collections // (1)!
+```
+
+1. Comprueba que aparecen **actores** y **peliculas** en la base de datos seleccionada.
+
+![En La chica terrible, actor_ids contiene actor1 y actor2. Cada valor apunta al campo _id de la ficha correspondiente en la colección actores, Lena Stolze y Hans-Reinhard Müller.](../img/referencias-peliculas-actores.png)
+
+## Relaciones en MongoDB
+
+### `$lookup`
+
+`$lookup` busca documentos relacionados en otra colección y añade las coincidencias en un array. En este ejemplo, compara cada elemento de **peliculas.actor_ids** con **actores._id**. Comprueba que los identificadores tienen el mismo valor y el mismo tipo BSON. [Uso de arrays con $lookup](https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/#use--lookup-with-an-array).
+
+<div class="grid cards cards-2col" markdown>
+
+-   **Sintaxis general**
+
+    ```javascript
+    db.coleccionOrigen.aggregate([
+      {
+        $lookup: {
+          from: "coleccionRelacionada", // (1)!
+          localField: "campoEnLaColeccionOrigen", // (2)!
+          foreignField: "campoEnLaColeccionRelacionada", // (3)!
+          as: "campoConLasCoincidencias" // (4)!
+        }
+      }
+    ])
+    ```
+
+    1. Colección en la que se buscan documentos relacionados.
+    2. Campo del documento de origen cuyo valor se compara.
+    3. Campo de los documentos de la otra colección con el que se compara el valor de origen.
+    4. Nombre del campo de salida que contiene el array de documentos coincidentes.
+
+-   **Ejemplo con películas y actores**
+
+    ```javascript
+    const unirActores = { // (1)!
+      $lookup: {
+        from: "actores", // (2)!
+        localField: "actor_ids", // (3)!
+        foreignField: "_id", // (4)!
+        as: "reparto" // (5)!
+      }
     }
+    ```
 
+    1. Guarda la etapa en una variable para reutilizarla en las siguientes consultas.
+    2. Busca las fichas en la colección `actores`.
+    3. Lee el array de identificadores de cada película. En *La chica terrible* contiene `actor1` y `actor2`.
+    4. Compara esos valores con el identificador de cada ficha de actor.
+    5. Guarda las fichas encontradas en el array `reparto`. Si no hay coincidencias, el array queda vacío.
 
- **Colección `pedidos`**
+</div>
 
-En cada pedido guardamos en el campo **cliente_id** del cliente.
+Ejecuta el bloque del ejemplo para guardar la etapa. A continuación, utiliza la variable en la misma sesión de `mongosh`.
 
-    [
-      { "_id": 101, "cliente_id": 1, "producto": "Laptop", "total": 1200 }, 
-      { "_id": 102, "cliente_id": 1, "producto": "Mouse", "total": 25 }
+```javascript
+db.peliculas.aggregate([unirActores])
+```
+
+**Resultado abreviado** para dos películas:
+
+```json
+[
+  {
+    "titulo": "La chica terrible",
+    "reparto": [
+      { "_id": "actor1", "nombre": "Lena Stolze" },
+      { "_id": "actor2", "nombre": "Hans-Reinhard Müller" }
     ]
-
-
-
-2️⃣ **Embebido**:
-
-Este enfoque **anida los datos relacionados dentro del mismo documento**.  
-Se usa cuando los datos relacionados se consultan frecuentemente juntos y no crecen demasiado en tamaño.
-
-**<u>Ejemplo</u>:** Cliente con sus Pedidos embebidos
-
-    {
-      "_id": 1,
-      "nombre": "Juan",
-      "email": "juan@email.com",
-      "pedidos": [
-        { "producto": "Laptop", "total": 1200 },
-        { "producto": "Mouse", "total": 25 }
-      ]
-    }
-
-
-## 🔹 Relaciones en MongoDB
-
-Aunque **MongoDB** no es relacional, **$lookup** permite combinar datos como si fuera una base de datos relacional (tipo SQL), pero usando su sistema de agregación.
-
-El operador **$lookup** se utiliza en MongoDB para realizar un **join** entre dos colecciones, es decir, para relacionar documentos de diferentes colecciones usando un campo común.
-
-Es útil cuando seguimos un enfoque de **referencias**, donde almacenamos solo el **ObjectId** en lugar de los documentos embebidos.
-
-!!!Note "Sintaxis"
+  },
+  { "titulo": "Bigas x Bigas", "reparto": [] }
+]
 ```
-    {   
-        $lookup: {       
-        from: <collection_to_join>,     
-        localField: <field_from_the_input_documents>,       
-        foreignField: <field_from_collection>,
-        as: <output_array_field>     
-        }
-    }
+
+La consulta devuelve un documento por película. *Bigas x Bigas* también aparece, con el reparto vacío porque en los datos de la práctica no tiene actores asociados.
+
+### `$unwind`
+
+Si quieres mantener el reparto agrupado por película, el resultado anterior ya sirve. Para obtener una fila por cada combinación de película e intérprete, descompón el array con `$unwind` y selecciona los campos de salida con `$project`.
+
+```javascript
+db.peliculas.aggregate([
+  unirActores,
+  { $unwind: "$reparto" },
+  { $project: { _id: 0, pelicula: "$titulo", interprete: "$reparto.nombre" } },
+  { $sort: { pelicula: 1, interprete: 1 } }
+])
 ```
-**<u>Ejemplo 1</u>:** Relacionar la coleción Clientes con sus Pedidos
 
-* **Colección `clientes`**  
+**Salida esperada**
 
-        [
-          { "_id": 1, "nombre": "Carlos", "email": "carlos@example.com" },
-          { "_id": 2, "nombre": "Ana", "email": "ana@example.com" }
-        ]
+```json
+[
+  { "pelicula": "Hedi", "interprete": "Majd Mastoura" },
+  { "pelicula": "La chica terrible", "interprete": "Hans-Reinhard Müller" },
+  { "pelicula": "La chica terrible", "interprete": "Lena Stolze" }
+]
+```
 
-* **Colección `pedidos`**
+Con `$unwind`, *La chica terrible* aparece una vez por cada actor. Por defecto, *Bigas x Bigas* queda fuera porque su array está vacío. [Referencia de $unwind](https://www.mongodb.com/docs/manual/reference/operator/aggregation/unwind/).
 
-        [
-          { "_id": 101, "cliente_id": 1, "producto": "Laptop", "precio": 1200 },
-          { "_id": 102, "cliente_id": 1, "producto": "Mouse", "precio": 50 },
-          { "_id": 103, "cliente_id": 2, "producto": "Teclado", "precio": 80 }
-        ]
+### `$lookup` anidado
 
+Un **`$lookup` anidado** coloca una segunda unión dentro del `pipeline` de la primera. En este ejemplo, la primera une *La chica terrible* con sus intérpretes. La segunda busca, para cada intérprete, todas las películas del catálogo cuyo array `actor_ids` contiene su identificador.
 
-* **Consulta** con **`$lookup`** para unir clientes con sus pedidos
-
-        db.clientes.aggregate([
-          {
-            "$lookup": {
-              "from": "pedidos",         // Colección a unir
-              "localField": "_id",       // Campo en la colección actual (clientes)
-              "foreignField": "cliente_id", // Campo en la otra colección (pedidos)
-              "as": "pedidos"            // Nombre del campo de salida con los pedidos
-            }
-          }
-        ])
-
-* **Resultado** esperado
-
-        [
-          {
-            "_id": 1,
-            "nombre": "Carlos",
-            "email": "carlos@example.com",
-            "pedidos": [
-              { "_id": 101, "cliente_id": 1, "producto": "Laptop", "precio": 1200 },
-              { "_id": 102, "cliente_id": 1, "producto": "Mouse", "precio": 50 }
-            ]
-          },
-          {
-            "_id": 2,
-            "nombre": "Ana",
-            "email": "ana@example.com",
-            "pedidos": [
-              { "_id": 103, "cliente_id": 2, "producto": "Teclado", "precio": 80 }
-            ]
-          }
-        ]
-
-
-**<u>Ejemplo 2</u>**: Realcionar la colección autores con sus libros.
-
-        // Colecciones
-      db.createCollection("authors");
-      db.createCollection("books");
-
-      // 1) Insertar autor con _id(string)
-      db.authors.insertOne({
-        _id: "diego",            
-        name: "Diego Cortés",
-        email: "dcortes@example.com",
-        age: 25
-      });
-
-      // 2) Insertar libros referenciando el _id del autor
-      db.books.insertMany([
+```javascript
+db.peliculas.aggregate([
+  { $match: { _id: "pelicula1" } },
+  {
+    $lookup: {
+      from: "actores",
+      localField: "actor_ids",
+      foreignField: "_id",
+      pipeline: [
         {
-          _id: "book-philosopher-stone",
-          name: "Philosopher's Stone",
-          author_id: "diego"     // ← referencia
+          $lookup: { // (1)!
+            from: "peliculas",
+            localField: "_id",
+            foreignField: "actor_ids",
+            pipeline: [
+              { $project: { _id: 0, titulo: 1 } },
+              { $sort: { titulo: 1 } }
+            ],
+            as: "filmografia"
+          }
         },
-        {
-          _id: "book-secret-programming",
-          name: "Secret of programming",
-          author_id: "diego"     // ← referencia
-        }
-      ]);
+        { $project: { _id: 0, nombre: 1, filmografia: 1 } },
+        { $sort: { nombre: 1 } }
+      ],
+      as: "reparto"
+    }
+  },
+  { $project: { _id: 0, titulo: 1, reparto: 1 } }
+])
+```
 
-      // 3) JOIN con $lookup (authors → books)
-      db.getCollection("authors").aggregate([
-        {
-          $lookup: {
-            from: "books",
-            localField: "_id",       // "diego"
-            foreignField: "author_id",
-            as: "books"
-          }
-        }
-      ]);
+1. Dentro del primer `pipeline`, el documento de origen es la ficha de un **actor**. Por eso el `_id` de esta segunda unión es el del actor y se compara con el array `actor_ids` de **peliculas**.
 
+**Resultado esperado**
 
-* **Resultado** esperado
+```json
+{
+  "titulo": "La chica terrible",
+  "reparto": [
+    {
+      "nombre": "Hans-Reinhard Müller",
+      "filmografia": [{ "titulo": "La chica terrible" }]
+    },
+    {
+      "nombre": "Lena Stolze",
+      "filmografia": [{ "titulo": "La chica terrible" }]
+    }
+  ]
+}
+```
 
-        [
-          {
-            _id: 'diego',
-            name: 'Diego Cortés',
-            email: 'dcortes@example.com',
-            age: 25,
-            books: [
-              {
-                _id: 'book-philosopher-stone',
-                name: "Philosopher's Stone",
-                author_id: 'diego'
-              },
-              {
-                _id: 'book-secret-programming',
-                name: 'Secret of programming',
-                author_id: 'diego'
-              }
-            ]
-          }
-        ]
-
-
-### 🔹 $lookup anidado
-
-Siguiendo con el ejemplo de clientes y sus pedidos, si cada pedido tiene detalles en una tercera colección **detalles_pedido**, podemos anidar otro $lookup:
-
-**<u>Ejemplo</u>:** Relacionar clientes con pedidos y detalles_pedido
-
-* **Colección `clientes`**
-
-        [
-          { "_id": 1, "nombre": "Carlos", "email": "carlos@example.com" },
-          { "_id": 2, "nombre": "Ana", "email": "ana@example.com" }
-        ]
-
-* **Colección `pedidos`**
-
-        [
-          { "_id": 101, "cliente_id": 1, "producto": "Laptop", "precio": 1200 },
-          { "_id": 102, "cliente_id": 1, "producto": "Mouse", "precio": 50 },
-          { "_id": 103, "cliente_id": 2, "producto": "Teclado", "precio": 80 }
-        ]
-
-* **Colección `detalles_pedido`**
-
-        [
-          { "_id": 201, "pedido_id": 101, "cantidad": 1, "garantia": "2 años" },
-          { "_id": 202, "pedido_id": 102, "cantidad": 2, "garantia": "1 año" },
-          { "_id": 203, "pedido_id": 103, "cantidad": 1, "garantia": "3 años" }
-        ]
-
-* Consulta con **`$lookup` anidado** 
-
-La idea es obtener una lista de clientes con sus pedidos, y dentro de cada pedido, los detalles de ese pedido.
-
-          db.clientes.aggregate([
-          {
-            "$lookup": {
-              "from": "pedidos",
-              "localField": "_id",
-              "foreignField": "cliente_id",
-              "as": "pedidos"
-            }
-          },
-          {
-            "$unwind": "$pedidos"  // Descompone el array de pedidos
-          },
-          {
-            "$lookup": {
-              "from": "detalles_pedido",
-              "localField": "pedidos._id",
-              "foreignField": "pedido_id",
-              "as": "pedidos.detalles"
-            }
-          },
-          {
-            "$group": {
-              "_id": "$_id",
-              "nombre": { "$first": "$nombre" },
-              "email": { "$first": "$email" },
-              "pedidos": { "$push": "$pedidos" }
-            }
-          }
-        ])
-
-* **Resultado** esperado
-
-        [
-          {
-            "_id": 1,
-            "nombre": "Carlos",
-            "email": "carlos@example.com",
-            "pedidos": [
-              {
-                "_id": 101,
-                "cliente_id": 1,
-                "producto": "Laptop",
-                "precio": 1200,
-                "detalles": [
-                  { "_id": 201, "pedido_id": 101, "cantidad": 1, "garantia": "2 años" }
-                ]
-              },
-              {
-                "_id": 102,
-                "cliente_id": 1,
-                "producto": "Mouse",
-                "precio": 50,
-                "detalles": [
-                  { "_id": 202, "pedido_id": 102, "cantidad": 2, "garantia": "1 año" }
-                ]
-              }
-            ]
-          },
-          {
-            "_id": 2,
-            "nombre": "Ana",
-            "email": "ana@example.com",
-            "pedidos": [
-              {
-                "_id": 103,
-                "cliente_id": 2,
-                "producto": "Teclado",
-                "precio": 80,
-                "detalles": [
-                  { "_id": 203, "pedido_id": 103, "cantidad": 1, "garantia": "3 años" }
-                ]
-              }
-            ]
-          }
-        ]
-
----
-🎯 **Explicación del Pipeline**
-
-
-- $lookup (clientes → pedidos): Une los pedidos a cada cliente.
-- $unwind (pedidos): Descompone la lista de pedidos para poder hacer otro $lookup.
-- $lookup (pedidos → detalles_pedido): Une los detalles a cada pedido.
-- $group: Vuelve a agrupar los datos para reconstruir la estructura.
-
-### 🔹El operador `$unwind`
-  
-El operador **$unwind** en MongoDB descompone un array dentro de un documento en múltiples documentos, cada uno con un solo elemento del array.
-
-Es especialmente útil cuando trabajamos con **$lookup**, porque las consultas de agregación en MongoDB manejan arrays, y a veces es necesario convertirlos en documentos individuales para hacer más joins o transformaciones.
-
-**¿Cuándo se usa $unwind?**  
-
-  ✔ Cuando necesitas descomponer arrays en documentos individuales.  
-  ✔ Para hacer joins en múltiples niveles (como unir detalles_pedido a cada pedido).  
-  ✔ Para hacer cálculos en elementos individuales de un array, como contar cuántos productos ha comprado un cliente.
-
-!!!Note "Ejemplo sin $unwind"
-          db.clientes.aggregate([
-            {
-              "$lookup": {
-                "from": "pedidos",
-                "localField": "_id",
-                "foreignField": "cliente_id",
-                "as": "pedidos"
-              }
-            }
-          ])
-
-      **Resultado**
-
-            [
-              {
-                "_id": 1,
-                "nombre": "Carlos",
-                "pedidos": [
-                  { "_id": 101, "cliente_id": 1, "producto": "Laptop", "precio": 1200 },
-                  { "_id": 102, "cliente_id": 1, "producto": "Mouse", "precio": 50 }
-                ]
-              },
-              {
-                "_id": 2,
-                "nombre": "Ana",
-                "pedidos": [
-                  { "_id": 103, "cliente_id": 2, "producto": "Teclado", "precio": 80 }
-                ]
-              }
-            ]
-
-Cada cliente tiene un array con sus pedidos. `$lookup` puede comparar los elementos de un campo local de tipo array con un campo escalar. En este ejemplo usamos `$unwind` para obtener un documento por pedido y asociar sus detalles por separado. [Uso de arrays con $lookup](https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/#use--lookup-with-an-array).
-
-!!!Note "Ejemplo con $unwind"
-          db.clientes.aggregate([
-            {
-              "$lookup": {
-                "from": "pedidos",
-                "localField": "_id",
-                "foreignField": "cliente_id",
-                "as": "pedidos"
-              }
-            },
-            {
-              "$unwind": "$pedidos"
-            }
-          ])
-
-      **Resultado**
-
-            [
-              {
-                "_id": 1,
-                "nombre": "Carlos",
-                "pedidos": { "_id": 101, "cliente_id": 1, "producto": "Laptop", "precio": 1200 }
-              },
-              {
-                "_id": 1,
-                "nombre": "Carlos",
-                "pedidos": { "_id": 102, "cliente_id": 1, "producto": "Mouse", "precio": 50 }
-              },
-              {
-                "_id": 2,
-                "nombre": "Ana",
-                "pedidos": { "_id": 103, "cliente_id": 2, "producto": "Teclado", "precio": 80 }
-              }
-            ]
-
-Ahora, cada cliente tiene múltiples documentos, uno por cada pedido, lo que permite realizar otro $lookup con detalles_pedido.
-
-----
+La película inicial aparece en ambas filmografías porque ambos intérpretes participan en ella. Si el catálogo incluyera otra película con alguno de esos identificadores, también aparecería en la filmografía correspondiente. Cada filmografía queda dentro de su ficha del reparto. [Sintaxis de `$lookup` con un pipeline](https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/#join-conditions-and-subqueries-on-a-foreign-collection).
 
 ## Desde Kotlin
 
-Reutiliza el proyecto y la dependencia del [driver oficial síncrono de Kotlin](conexion.md). Aquí trabajaremos con una base de datos para las prácticas llamada `musica_kotlin` y cuatro colecciones relacionadas por identificadores de texto.
+Continúa con el proyecto de [MongoDB desde Kotlin](conexion.md) y con la base de datos **peliculas_kotlin**. A partir de [peliculas.json](peliculas.json) hemos preparado dos archivos para trabajar con referencias:
 
-| Colección | Fichero | Referencia |
-|---|---|---|
-| `estilo` | [estilo.json](musica/estilo.json) | Catálogo de estilos. |
-| `grupos` | [grupos.json](musica/grupos.json) | `estilo_id` apunta a `estilo._id`. |
-| `album` | [album.json](musica/album.json) | `grupo_id` apunta a `grupos._id`. |
-| `canciones` | [canciones.json](musica/canciones.json) | `album_id` apunta a `album._id`. |
+| Fichero | Cómo se obtiene |
+|---|---|
+| [actores-catalogo.json](cine/actores-catalogo.json) | Reúne los nombres del reparto en una ficha por nombre y asigna un identificador de texto a cada ficha. |
+| [peliculas-referencias.json](cine/peliculas-referencias.json) | Conserva las fichas del catálogo y sustituye el array de nombres por `actor_ids`, con los identificadores del otro fichero. |
 
-Guarda los cuatro ficheros en `src/main/resources/musica`. Este ejemplo carga los documentos por `_id` y usa `$setOnInsert` para conservar los que ya existen. El nombre del fichero coincide con el de la colección.
+Guarda ambos archivos en `src/main/resources/cine`. El catálogo original sigue disponible. El programa carga las fichas de intérpretes y añade las referencias a las películas de **peliculas_kotlin** en esa misma base de datos.
 
-### Cargar las colecciones y consultar los resultados
+### Fase 1. Carga de datos y referencias
 
-Crea un programa de consola con el siguiente código. El primer pipeline agrupa canciones por álbum. El segundo reúne canciones, álbumes y grupos. Como ambos resultados tienen una estructura distinta a la de un documento de `canciones`, los representamos con dos clases de datos específicas.
+Crea un archivo `RelacionarPeliculas.kt` en el mismo proyecto y ejecuta su `main()` desde IntelliJ. Para esta práctica, consideramos que el nombre completo identifica a cada intérprete y que el título y el año juntos identifican a cada película del catálogo.
 
 ```kotlin
 import com.mongodb.client.model.Filters.eq
+import com.mongodb.client.model.Filters.exists
+import com.mongodb.client.model.Filters.and
+import com.mongodb.client.model.FindOneAndUpdateOptions
+import com.mongodb.client.model.IndexOptions
+import com.mongodb.client.model.Indexes.ascending
+import com.mongodb.client.model.ReturnDocument
 import com.mongodb.client.model.UpdateOptions
+import com.mongodb.client.model.Updates.setOnInsert
 import com.mongodb.kotlin.client.MongoClient
+import com.mongodb.kotlin.client.MongoCollection
 import org.bson.Document
-
-data class TotalAlbum(val albumId: String, val canciones: Int, val duracionTotal: Int)
-data class CancionConGrupo(val cancion: String, val album: String, val grupo: String)
 
 fun main() {
     val uri = System.getenv("MONGODB_URI") ?: "mongodb://127.0.0.1:27017"
 
     MongoClient.create(uri).use { cliente ->
-        val bd = cliente.getDatabase("musica_kotlin")
+        val bd = cliente.getDatabase("peliculas_kotlin")
+        val peliculas = bd.getCollection<Document>("peliculas")
+        val actores = bd.getCollection<Document>("actores")
 
-        for (nombre in listOf("estilo", "grupos", "album", "canciones")) {
-            val ruta = "/musica/$nombre.json"
-            val recurso = checkNotNull(object {}.javaClass.getResourceAsStream(ruta)) {
-                "Falta el recurso $ruta"
-            }
-            val json = recurso.bufferedReader(Charsets.UTF_8).use { it.readText() }
-            val documentos = Document.parse("""{"datos": $json}""")
-                .getList("datos", Document::class.java)
-            val coleccion = bd.getCollection<Document>(nombre)
+        prepararReferencias(peliculas, actores)
 
-            for (documento in documentos) {
-                coleccion.updateOne(
-                    eq("_id", documento.getString("_id")),
-                    Document("\$setOnInsert", documento),
-                    UpdateOptions().upsert(true)
-                )
-            }
-        }
+        val totalPeliculas = peliculas.countDocuments(exists("actor_ids"))
+        println("Películas con referencias: $totalPeliculas")
+        println("Fichas de actores: ${actores.countDocuments()}")
+    }
+}
 
-        val canciones = bd.getCollection<Document>("canciones")
+fun leerCatalogo(archivo: String): List<Document> {
+    val ruta = "/cine/$archivo"
+    val recurso = checkNotNull(object {}.javaClass.getResourceAsStream(ruta)) {
+        "Falta el recurso $ruta en src/main/resources."
+    }
+    val json = recurso.bufferedReader(Charsets.UTF_8).use { it.readText() }
+    return Document.parse("""{"datos": $json}""").getList("datos", Document::class.java)
+}
 
-        val totalesPorAlbum = listOf(
-            Document("\$group", Document("_id", "\$album_id")
-                .append("canciones", Document("\$sum", 1))
-                .append("duracionTotal", Document("\$sum", "\$duracion"))),
-            Document("\$sort", Document("_id", 1))
+fun prepararReferencias(
+    peliculas: MongoCollection<Document>,
+    actores: MongoCollection<Document>
+) {
+    val fichasActores = leerCatalogo("actores-catalogo.json")
+    val fichasPeliculas = leerCatalogo("peliculas-referencias.json")
+    actores.createIndex(ascending("nombre"), IndexOptions().unique(true))
+
+    val opciones = FindOneAndUpdateOptions()
+        .upsert(true)
+        .returnDocument(ReturnDocument.AFTER)
+
+    val identificadores = fichasActores.associate { ficha ->
+        val idDelArchivo = ficha.getString("_id")
+        val nombre = ficha.getString("nombre")
+        val actor = checkNotNull(actores.findOneAndUpdate(
+            eq("nombre", nombre),
+            setOnInsert("_id", idDelArchivo), // (1)!
+            opciones
+        ))
+        idDelArchivo to checkNotNull(actor["_id"]) // (2)!
+    }
+
+    for (ficha in fichasPeliculas) {
+        val ids = ficha.getList("actor_ids", String::class.java)
+            .map { identificadores.getValue(it) }
+        val camposIniciales = Document(ficha)
+        camposIniciales.remove("actor_ids")
+        peliculas.updateOne(
+            and(eq("titulo", ficha["titulo"]), eq("anio", ficha["anio"])),
+            Document("\$set", Document("actor_ids", ids))
+                .append("\$setOnInsert", camposIniciales), // (3)!
+            UpdateOptions().upsert(true)
         )
-        canciones.aggregate<Document>(totalesPorAlbum)
-            .map { TotalAlbum(it.getString("_id"), it.getInteger("canciones"), it.getInteger("duracionTotal")) }
-            .forEach { println(it) }
-
-        val cancionesConGrupo = listOf(
-            Document("\$lookup", Document("from", "album")
-                .append("localField", "album_id")
-                .append("foreignField", "_id")
-                .append("as", "album")),
-            Document("\$unwind", "\$album"),
-            Document("\$lookup", Document("from", "grupos")
-                .append("localField", "album.grupo_id")
-                .append("foreignField", "_id")
-                .append("as", "grupo")),
-            Document("\$unwind", "\$grupo"),
-            Document("\$project", Document("_id", 0)
-                .append("cancion", "\$nombre")
-                .append("album", "\$album.nombre")
-                .append("grupo", "\$grupo.nombre")),
-            Document("\$sort", Document("cancion", 1))
-        )
-        canciones.aggregate<Document>(cancionesConGrupo)
-            .map { CancionConGrupo(it.getString("cancion"), it.getString("album"), it.getString("grupo")) }
-            .forEach { println(it) }
     }
 }
 ```
 
-En una base de datos nueva, el primer resultado muestra una canción por álbum, con duraciones de `259` y `355` segundos. El segundo vincula *Come Together* con *Abbey Road* y *The Beatles*, y *Bohemian Rhapsody* con *A Night at the Opera* y *Queen*.
+1. Si el actor no existe, `upsert` crea su ficha con el nombre del filtro y el identificador del archivo.
+2. Si ya existía una ficha con ese nombre, conservamos su identificador de MongoDB y adaptamos las referencias para que apunten a esa ficha.
+3. En una película existente, solo se actualiza `actor_ids` y se conserva el reparto original. Si falta la película, se inserta con los demás campos del archivo. Si carece de reparto, el array de referencias queda vacío.
 
-En `mongosh`, ejecuta `use musica_kotlin` y `show collections` para comprobar la carga. Si la unión te devuelve menos canciones de las esperadas, comprueba los valores y tipos BSON de los identificadores. En este ejemplo, `$unwind` descarta los documentos cuyo array de coincidencias está vacío.
+Con el catálogo completo, comprueba que aparecen **11 películas con el campo de referencias** y **39 fichas de intérpretes**. Ejecutar otra vez el programa sobre esos mismos datos mantiene los recuentos.
 
-Continúa con el [segundo ejercicio](Ejercicio2.md).
+### Fase 2. Consulta de documentos relacionados
+
+Conserva los imports y la función `prepararReferencias()`. Sustituye solo `main()` por esta versión. La consulta nueva está dentro de `use`, después de preparar las referencias.
+
+```kotlin hl_lines="12-24"
+fun main() {
+    val uri = System.getenv("MONGODB_URI") ?: "mongodb://127.0.0.1:27017"
+
+    MongoClient.create(uri).use { cliente ->
+        val bd = cliente.getDatabase("peliculas_kotlin")
+        val peliculas = bd.getCollection<Document>("peliculas")
+        val actores = bd.getCollection<Document>("actores")
+
+        prepararReferencias(peliculas, actores)
+
+        // Consulta del reparto de una película.
+        val etapaReparto = Document("\$lookup", Document("from", "actores")
+            .append("localField", "actor_ids") // (1)!
+            .append("foreignField", "_id")
+            .append("as", "reparto"))
+        val consulta = listOf(
+            Document("\$match", Document("titulo", "La chica terrible")),
+            etapaReparto
+        )
+        peliculas.aggregate<Document>(consulta).forEach { pelicula ->
+            println(pelicula.getString("titulo"))
+            val reparto = pelicula.getList("reparto", Document::class.java)
+            reparto.map { it.getString("nombre") }.sorted().forEach { println(it) }
+        }
+    }
+}
+```
+
+1. MongoDB compara los identificadores guardados en `actor_ids` con los `_id` de la colección `actores`. El resultado sigue siendo un documento por película, con las fichas encontradas en el array `reparto`.
+
+**Resultado esperado**
+
+```text
+La chica terrible
+Hans-Reinhard Müller
+Lena Stolze
+Monika Baumgartner
+```
+
+En este catálogo aparece también Monika Baumgartner. En el ejemplo inicial de `mongosh` habíamos utilizado una selección de dos intérpretes.
+
+### Fase 3. Descomposición del resultado con `$unwind`
+
+Si necesitas una fila por intérprete, conserva la declaración de `etapaReparto` dentro de `use` y sustituye el bloque que empieza con `val consulta` por el siguiente. Las etapas son las mismas que en [el ejemplo de `$unwind`](#unwind).
+
+```kotlin
+val consulta = listOf(
+    Document("\$match", Document("titulo", "La chica terrible")),
+    etapaReparto,
+    Document("\$unwind", "\$reparto"),
+    Document("\$project", Document("_id", 0)
+        .append("pelicula", "\$titulo")
+        .append("interprete", "\$reparto.nombre")),
+    Document("\$sort", Document("interprete", 1))
+)
+peliculas.aggregate<Document>(consulta).forEach { fila ->
+    println("${fila.getString("pelicula")} — ${fila.getString("interprete")}")
+}
+```
+
+La consulta devuelve tres filas, una por cada pareja de película e intérprete. En el [segundo ejercicio](Ejercicio2.md) aplicarás el mismo principio al proyecto del primer ejercicio después de añadir una colección relacionada.
