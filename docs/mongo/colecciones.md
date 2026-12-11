@@ -318,9 +318,9 @@ Con el catálogo completo, comprueba que aparecen **11 películas con el campo d
 
 ### Fase 2. Consulta de documentos relacionados
 
-Conserva los imports y la función `prepararReferencias()`. Sustituye solo `main()` por esta versión. La consulta nueva está dentro de `use`, después de preparar las referencias.
+Conserva el código de la fase 1. Añade solo las líneas resaltadas dentro de `use`, justo después de imprimir el número de fichas de actores y antes de cerrar ese bloque. El ejemplo muestra el `main()` completo para que veas dónde va la consulta.
 
-```kotlin hl_lines="12-24"
+```kotlin hl_lines="15-29"
 fun main() {
     val uri = System.getenv("MONGODB_URI") ?: "mongodb://127.0.0.1:27017"
 
@@ -331,11 +331,16 @@ fun main() {
 
         prepararReferencias(peliculas, actores)
 
+        val totalPeliculas = peliculas.countDocuments(exists("actor_ids"))
+        println("Películas con referencias: $totalPeliculas")
+        println("Fichas de actores: ${actores.countDocuments()}")
+
         // Consulta del reparto de una película.
         val etapaReparto = Document("\$lookup", Document("from", "actores")
             .append("localField", "actor_ids") // (1)!
             .append("foreignField", "_id")
             .append("as", "reparto"))
+        println()
         val consulta = listOf(
             Document("\$match", Document("titulo", "La chica terrible")),
             etapaReparto
@@ -354,6 +359,9 @@ fun main() {
 **Resultado esperado**
 
 ```text
+Películas con referencias: 11
+Fichas de actores: 39
+
 La chica terrible
 Hans-Reinhard Müller
 Lena Stolze
@@ -364,21 +372,72 @@ En este catálogo aparece también Monika Baumgartner. En el ejemplo inicial de 
 
 ### Fase 3. Descomposición del resultado con `$unwind`
 
-Si necesitas una fila por intérprete, conserva la declaración de `etapaReparto` dentro de `use` y sustituye el bloque que empieza con `val consulta` por el siguiente. Las etapas son las mismas que en [el ejemplo de `$unwind`](#unwind).
+Conserva el código de las fases anteriores. Añade solo las líneas resaltadas dentro de `use`, justo después de imprimir el reparto de la fase 2 y antes de cerrar ese bloque. La nueva consulta reutiliza `etapaReparto` y añade las mismas etapas que en [el ejemplo de `$unwind`](#unwind).
 
-```kotlin
-val consulta = listOf(
-    Document("\$match", Document("titulo", "La chica terrible")),
-    etapaReparto,
-    Document("\$unwind", "\$reparto"),
-    Document("\$project", Document("_id", 0)
-        .append("pelicula", "\$titulo")
-        .append("interprete", "\$reparto.nombre")),
-    Document("\$sort", Document("interprete", 1))
-)
-peliculas.aggregate<Document>(consulta).forEach { fila ->
-    println("${fila.getString("pelicula")} — ${fila.getString("interprete")}")
+```kotlin hl_lines="31-43"
+fun main() {
+    val uri = System.getenv("MONGODB_URI") ?: "mongodb://127.0.0.1:27017"
+
+    MongoClient.create(uri).use { cliente ->
+        val bd = cliente.getDatabase("peliculas_kotlin")
+        val peliculas = bd.getCollection<Document>("peliculas")
+        val actores = bd.getCollection<Document>("actores")
+
+        prepararReferencias(peliculas, actores)
+
+        val totalPeliculas = peliculas.countDocuments(exists("actor_ids"))
+        println("Películas con referencias: $totalPeliculas")
+        println("Fichas de actores: ${actores.countDocuments()}")
+
+        // Consulta del reparto de una película.
+        val etapaReparto = Document("\$lookup", Document("from", "actores")
+            .append("localField", "actor_ids") // (1)!
+            .append("foreignField", "_id")
+            .append("as", "reparto"))
+        println()
+        val consulta = listOf(
+            Document("\$match", Document("titulo", "La chica terrible")),
+            etapaReparto
+        )
+        peliculas.aggregate<Document>(consulta).forEach { pelicula ->
+            println(pelicula.getString("titulo"))
+            val reparto = pelicula.getList("reparto", Document::class.java)
+            reparto.map { it.getString("nombre") }.sorted().forEach { println(it) }
+        }
+
+        println()
+        val consultaPorInterprete = listOf(
+            Document("\$match", Document("titulo", "La chica terrible")),
+            etapaReparto,
+            Document("\$unwind", "\$reparto"),
+            Document("\$project", Document("_id", 0)
+                .append("pelicula", "\$titulo")
+                .append("interprete", "\$reparto.nombre")),
+            Document("\$sort", Document("interprete", 1))
+        )
+        peliculas.aggregate<Document>(consultaPorInterprete).forEach { fila ->
+            println("${fila.getString("pelicula")} — ${fila.getString("interprete")}")
+        }
+    }
 }
+```
+
+1. La consulta de la fase 2 conserva el reparto de la película en un array. La fase 3 reutiliza esta etapa y descompone ese array.
+
+**Resultado esperado**
+
+```text
+Películas con referencias: 11
+Fichas de actores: 39
+
+La chica terrible
+Hans-Reinhard Müller
+Lena Stolze
+Monika Baumgartner
+
+La chica terrible — Hans-Reinhard Müller
+La chica terrible — Lena Stolze
+La chica terrible — Monika Baumgartner
 ```
 
 La consulta devuelve tres filas, una por cada pareja de película e intérprete. En el [segundo ejercicio](Ejercicio2.md) aplicarás el mismo principio al proyecto del primer ejercicio después de añadir una colección relacionada.
