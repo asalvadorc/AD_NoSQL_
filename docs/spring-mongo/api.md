@@ -1,4 +1,4 @@
-# Servicios y API REST
+# Servicios, DTO y CRUD desde la API
 
 El controlador recibe peticiones y devuelve respuestas HTTP. El servicio reúne los accesos al repositorio y a `MongoTemplate`. Utilizaremos un DTO para el alta, otro para el cambio de género y un tercero para devolver el identificador, el título, el género y el año.
 
@@ -83,7 +83,7 @@ class PeliculaService(
 
 ## Controlador REST
 
-Crea `PeliculaController.kt` junto al servicio.
+Sustituye el contenido de `PeliculaController.kt` por esta versión, conservando la declaración del paquete. Los dos GET siguen en las mismas rutas. El servicio proporciona ahora los DTO y concentra las escrituras.
 
 ```kotlin
 import org.springframework.http.HttpStatus
@@ -111,6 +111,19 @@ class PeliculaController(private val servicio: PeliculaService) {
     fun borrar(@PathVariable id: String) = servicio.borrar(id)
 }
 ```
+
+## Compartir el servicio con las vistas
+
+En `PeliculaWebController.kt`, cambia el constructor para recibir solo `private val servicio: PeliculaService`. Conserva las rutas, los parámetros y las redirecciones. En cada método, sustituye el acceso directo al repositorio o a `MongoTemplate` por la llamada correspondiente:
+
+| Método web | Cambio |
+|---|---|
+| `listar` | Conserva el cálculo de `filtro` y obtén las películas con `val peliculas = servicio.buscar(filtro)`. |
+| `crear` | Sustituye la validación y la inserción por `servicio.crear(AltaPelicula(titulo, director, genero, duracion, anio))`. |
+| `editar` | Sustituye la validación y el acceso a MongoDB por `servicio.cambiarGenero(id, CambioGenero(genero))`. |
+| `borrar` | Sustituye el borrado directo por `servicio.borrar(id)`. |
+
+Elimina los imports que ya no se necesitan en ese controlador. La plantilla funciona con los DTO porque estos conservan los campos que muestra el listado.
 
 ## Comprobaciones con Postman
 

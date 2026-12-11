@@ -22,14 +22,15 @@ Aplica la estructura de repositorios, servicios, DTO y controladores que ya util
 
 | Orden | Apartado | Qué aprenderás |
 |:---:|---|---|
-| 1 | [Conexión y modelo documental](spring-mongo/entorno.md) | Configurar la URI de MongoDB y mapear la colección de películas a clases Kotlin. |
-| 2 | [Repositorios, consultas y agregaciones](spring-mongo/consultas.md) | Filtrar con `MongoRepository` y comparar una agregación de Spring con la misma consulta en `mongosh`. |
-| 3 | [Servicios y API REST](spring-mongo/api.md) | Exponer las operaciones por HTTP y actualizar un campo del documento con `MongoTemplate`. |
-| 4 | [Proyecto final](spring-mongo/proyecto.md) | Reutilizar las colecciones y una agregación del segundo ejercicio, probar la API y documentar cómo se ejecuta. |
+| 1 | [Preparación del proyecto](spring-mongo/entorno.md) y [carga y modelo documental](spring-mongo/modelo.md) | Configurar la URI, importar el catálogo y mapear sus documentos a Kotlin. |
+| 2 | [Primera aplicación web](spring-mongo/primera_aplicacion.md) y [consultas y agregaciones](spring-mongo/consultas.md) | Exponer un listado JSON, añadir un filtro y comparar el recuento por género con `mongosh`. |
+| 3 | [Vistas y CRUD con formularios](spring-mongo/vistas.md) y [servicios, DTO y CRUD desde la API](spring-mongo/api.md) | Crear el catálogo web y compartir las operaciones de persistencia con la API. |
+| 4 | [Relaciones entre documentos](spring-mongo/relaciones.md) | Cargar las fichas del reparto y recuperar los nombres con `$lookup`. |
+| 5 | [Proyecto obligatorio](spring-mongo/proyecto.md) | Reutilizar las dos colecciones del segundo ejercicio, comprobar la consulta que las relaciona y documentar la ejecución. |
 
 ### Comprobaciones durante el recorrido
 
-- Antes de desarrollar la API, comprueba que el repositorio lee los documentos importados y que el resumen por género coincide con el de `mongosh`.
+- Antes de añadir escrituras, comprueba que el listado JSON lee los documentos importados y que el resumen por género coincide con el de `mongosh`.
 - Antes de entregar el proyecto, prueba el CRUD, el filtro y la agregación. Incluye una petición con datos inválidos y una modificación sobre un identificador inexistente.
 
 Consulta [RA y CE](RA_CE.md) para ver cómo se relacionan estos recorridos con el RA 5 y el RA 6.

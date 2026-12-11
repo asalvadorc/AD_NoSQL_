@@ -1,12 +1,12 @@
-# Proyecto final con Spring Data MongoDB
+# Proyecto obligatorio con Spring Data MongoDB
 
-Convierte el [segundo ejercicio de MongoDB](../mongo/Ejercicio2.md) en una API REST con Kotlin y Spring Boot. Reutiliza el dominio, las colecciones, los datos iniciales y una de las agregaciones que ya preparaste. Trabaja sobre una base de datos para las prácticas que puedas cargar de nuevo.
+Convierte el [segundo ejercicio de MongoDB](../mongo/Ejercicio2.md) en una API REST con Kotlin y Spring Boot. Conserva el dominio, las dos colecciones relacionadas y sus datos iniciales. Trabaja sobre una base de datos de prácticas que puedas cargar de nuevo desde los JSON.
 
 ## Requisitos
 
 1. Configura la conexión por URI y mapea los documentos de tu dominio. Explica qué datos están embebidos o referenciados y por qué.
 2. Utiliza `MongoRepository` para las operaciones sobre la colección principal. Implementa un listado con filtro y endpoints para crear, modificar y borrar documentos.
-3. Expón una agregación del ejercicio anterior con `@Aggregation` o `MongoTemplate`. Si eliges la consulta entre colecciones, conserva el `$lookup` y comprueba el tipo BSON de los identificadores utilizados en la unión.
+3. Expón la consulta con `$lookup` del ejercicio anterior con `@Aggregation` o `MongoTemplate`. Comprueba que coinciden los tipos BSON de los identificadores utilizados en la unión.
 4. Organiza el código en repositorios, servicios y controladores. Utiliza DTO para las peticiones y respuestas, valida los datos de entrada y devuelve un código HTTP adecuado cuando el documento que se intenta modificar no exista.
 
 ## Entrega

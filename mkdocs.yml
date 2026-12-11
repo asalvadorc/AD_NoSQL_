@@ -102,11 +102,15 @@ nav:
   - 🔹Relaciones entre colecciones: mongo/colecciones.md
   - 📝Ejercicio obligatorio 2: mongo/Ejercicio2.md
 #- T8. Componentes con Spring y MongoDB:
-  #- spring-mongo/index.md
-  #- 🔹Conexión y modelo documental: spring-mongo/entorno.md
-  #- 🔹Repositorios, consultas y agregaciones: spring-mongo/consultas.md
-  #- 🔹Servicios y API REST: spring-mongo/api.md
-  #- 📝 Proyecto final: spring-mongo/proyecto.md
+#  - spring-mongo/index.md
+#  - 🔹Preparación del proyecto: spring-mongo/entorno.md
+#  - 🔹Carga de datos y modelo documental: spring-mongo/modelo.md
+#  - 🔹Primera aplicación web: spring-mongo/primera_aplicacion.md
+#  - 🔹Consultas y agregaciones: spring-mongo/consultas.md
+#  - 🔹Vistas y CRUD con formularios: spring-mongo/vistas.md
+#  - 🔹Servicios, DTO y CRUD desde la API: spring-mongo/api.md
+#  - 🔹Relaciones entre documentos: spring-mongo/relaciones.md
+#  - 📝 Proyecto obligatorio: spring-mongo/proyecto.md
 #- FIREBASE:
  # - 🔹Introducción: firebase/Firebase.md
  # - 🔹Crear una Aplicación: firebase/aplicacion.md

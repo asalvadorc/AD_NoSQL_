@@ -1,6 +1,6 @@
-# Repositorios, consultas y agregaciones
+# Consultas y agregaciones
 
-Crea `PeliculaRepository.kt` en el mismo paquete que `Pelicula`. Spring genera la implementación del repositorio e interpreta los nombres de las consultas derivadas a partir de las propiedades Kotlin.
+Amplía `PeliculaRepository.kt`. Spring interpreta los nombres de las consultas derivadas a partir de las propiedades Kotlin.
 
 ```kotlin
 import org.springframework.data.mongodb.repository.Aggregation
@@ -24,11 +24,29 @@ data class TotalPorGenero(val genero: String, val total: Long)
 
 La consulta derivada filtra por `genero` y ordena por `anio`. Devuelve las películas cuyo género coincide exactamente con el argumento. En la agregación se utilizan las etapas de MongoDB: `$group` cuenta los documentos de cada género, `$project` da forma al resultado y `$sort` ordena los totales.
 
-Localiza una película cuyo género sea `Drama` y compara los resultados de la API con estas consultas en `mongosh`.
+En `PeliculaController.kt` añade el import de `org.springframework.web.bind.annotation.RequestParam`. Sustituye el método `listar()` anterior y añade `resumen()`.
+
+```kotlin
+@GetMapping
+fun listar(@RequestParam(required = false) genero: String?) =
+    genero?.let { repositorio.findByGeneroOrderByAnioDesc(it) }
+        ?: repositorio.findAll()
+
+@GetMapping("/resumen")
+fun resumen() = repositorio.contarPorGenero()
+```
+
+Prueba `GET /api/peliculas?genero=Drama` y `GET /api/peliculas/resumen`. El catálogo original incluye cuatro dramas. Compara los resultados con estas consultas en `mongosh`.
 
 ```javascript
 use peliculas_spring
+```
+
+```javascript
 db.peliculas.find({ genero: "Drama" }).sort({ anio: -1 })
+```
+
+```javascript
 db.peliculas.aggregate([
   { $group: { _id: "$genero", total: { $sum: 1 } } },
   { $project: { _id: 0, genero: "$_id", total: 1 } },
@@ -36,4 +54,4 @@ db.peliculas.aggregate([
 ])
 ```
 
-El repositorio cubre el CRUD habitual. Para una modificación parcial como cambiar el género de una película, utilizaremos `MongoTemplate` para ejecutar un `$set` sobre el documento. [Consultas de repositorio en Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/reference/mongodb/repositories/query-methods.html).
+[Consultas de repositorio en Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/reference/mongodb/repositories/query-methods.html).
