@@ -1,0 +1,14 @@
+[
+  {
+    "_id": "cancion1",
+    "nombre": "Come Together",
+    "album_id": "album1",
+    "duracion": 259
+  },
+  {
+    "_id": "cancion2",
+    "nombre": "Bohemian Rhapsody",
+    "album_id": "album2",
+    "duracion": 355
+  }
+]

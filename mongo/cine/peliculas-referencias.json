@@ -1,0 +1,150 @@
+[
+  {
+    "titulo": "La chica terrible",
+    "tituloOriginal": "The nasty girl",
+    "director": "Michael Verhoeven",
+    "genero": "Drama",
+    "duracion": 93,
+    "anio": 1990,
+    "sinopsis": "Una joven alemana que vive en Passau investiga cómo actuaron varias instituciones públicas de la ciudad y sus habitantes durante la época nazi.",
+    "actor_ids": [
+      "actor01",
+      "actor02",
+      "actor03"
+    ]
+  },
+  {
+    "titulo": "Hardcore",
+    "director": "Paul Schrader",
+    "genero": "Comedia romántica",
+    "duracion": 109,
+    "anio": 1979,
+    "sinopsis": "Un hombre profundamente religioso contrata a un detective para encontrar a su hija desaparecida. Cuando la reconoce en una película pornográfica, decide adentrarse en ese mundo.",
+    "actor_ids": [
+      "actor04",
+      "actor05",
+      "actor06"
+    ]
+  },
+  {
+    "titulo": "Adieu Philippine",
+    "director": "Jacques Rozier",
+    "genero": "Comedia dramática",
+    "duracion": 106,
+    "anio": 1962,
+    "sinopsis": "París, 1960. Michel está a punto de partir hacia Argelia para cumplir el servicio militar. Mientras trabaja como operador de cámara en televisión, conoce a Juliette y Liliane, dos amigas inseparables. Ellas intentan ayudarle a eludir el servicio y dedicarse al cine, sin saber con cuál de las dos se quedará.",
+    "actor_ids": [
+      "actor07",
+      "actor08",
+      "actor09"
+    ]
+  },
+  {
+    "titulo": "Obsesión",
+    "director": "Brian De Palma",
+    "genero": "Comedia romántica",
+    "duracion": 98,
+    "anio": 1976,
+    "sinopsis": "Michael Courtlan, un importante hombre de negocios de Nueva Orleans, pierde a su mujer y a su hija en un secuestro. Dieciséis años después, durante un viaje por Italia, conoce a una joven idéntica a su difunta esposa.",
+    "actor_ids": [
+      "actor10",
+      "actor11",
+      "actor12",
+      "actor13",
+      "actor14"
+    ]
+  },
+  {
+    "titulo": "Bigas x Bigas",
+    "director": "Santiago Garrido",
+    "genero": "Documental",
+    "duracion": 83,
+    "anio": 2017,
+    "sinopsis": "Bigas Luna soñaba con rodar una película que mostrara a una persona en toda su autenticidad, sin guion ni artificios. Su diario audiovisual reúne más de quinientas cintas, vídeos, textos pictóricos y grabaciones de audio con escenas familiares, reflexiones íntimas y conversaciones con actores y amigos.",
+    "actor_ids": []
+  },
+  {
+    "titulo": "Lo que de verdad importa",
+    "director": "Paco Arango",
+    "genero": "Comedia",
+    "duracion": 107,
+    "anio": 2017,
+    "sinopsis": "Alec, un ingeniero mecánico inglés, está a punto de perder su tienda de reparación de aparatos electrónicos. Un familiar cuya existencia desconocía se ofrece a resolver sus problemas si se muda durante un año a Nueva Escocia, la tierra de sus antepasados. Al llegar, empiezan a suceder cosas inexplicables.",
+    "actor_ids": [
+      "actor15",
+      "actor16",
+      "actor17",
+      "actor18",
+      "actor19"
+    ]
+  },
+  {
+    "titulo": "Hedi",
+    "director": "Mohamed Attia",
+    "genero": "Drama",
+    "duracion": 88,
+    "anio": 2017,
+    "sinopsis": "Hedi lleva una vida marcada por los planes de los demás. Su madre organiza su boda con Khedija, su jefe lo envía a Mahdia la semana del enlace y su hermano mayor Ahmed le dice cómo debe comportarse. En Mahdia conoce a Rym, animadora de un hotel de playa, y su libertad le fascina. Mientras avanzan los preparativos de la boda, Hedi debe elegir.",
+    "actor_ids": [
+      "actor20",
+      "actor21",
+      "actor22",
+      "actor23",
+      "actor24"
+    ]
+  },
+  {
+    "titulo": "Jackie",
+    "director": "Pablo Larraín",
+    "genero": "Drama",
+    "duracion": 99,
+    "anio": 2017,
+    "sinopsis": "La película sigue a Jacqueline Kennedy durante los cuatro días posteriores al asesinato de su marido, el presidente de Estados Unidos. Muestra el impacto del suceso y sus consecuencias en la vida pública y privada de la primera dama.",
+    "actor_ids": [
+      "actor25",
+      "actor26",
+      "actor27",
+      "actor28",
+      "actor29"
+    ]
+  },
+  {
+    "titulo": "La Gran Muralla",
+    "director": "Zhang Yimou",
+    "genero": "Suspense",
+    "duracion": 103,
+    "anio": 2017,
+    "sinopsis": "Una fuerza de élite libra una última batalla por la humanidad en la Gran Muralla, la construcción más emblemática de la Tierra.",
+    "actor_ids": [
+      "actor30",
+      "actor31",
+      "actor32",
+      "actor33",
+      "actor34"
+    ]
+  },
+  {
+    "titulo": "Savva, el corazón del guerrero",
+    "director": "Maksim Fadeev",
+    "genero": "Animación",
+    "duracion": 95,
+    "anio": 2015,
+    "sinopsis": "Una noche secuestran a la madre de Savva. El chico emprende su búsqueda, hace amigos y enemigos por el camino y descubre que está destinado a salvar el mundo.",
+    "actor_ids": []
+  },
+  {
+    "titulo": "El olivo",
+    "director": "Icíar Bollaín",
+    "genero": "Drama",
+    "duracion": 98,
+    "anio": 2016,
+    "sinopsis": "Alma tiene veinte años y trabaja en una granja de pollos en un pueblo del interior de Castellón. Su abuelo dejó de hablar hace años y ahora también ha dejado de comer. Alma cree que solo podrá ayudarlo si recupera el olivo milenario que la familia vendió contra su voluntad doce años atrás. Sin apenas dinero ni un plan, embarca a su tío Alcachofa, a su compañero Rafa, a sus amigas Wiki y Adelle y a todo el pueblo en la búsqueda del árbol por Europa.",
+    "actor_ids": [
+      "actor35",
+      "actor36",
+      "actor37",
+      "actor38",
+      "actor39"
+    ]
+  }
+]

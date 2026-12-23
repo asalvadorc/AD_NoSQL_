@@ -1,0 +1,20 @@
+[
+  {
+    "_id": "participacion1",
+    "pelicula_id": "pelicula1",
+    "actor_id": "actor1",
+    "orden": 1
+  },
+  {
+    "_id": "participacion2",
+    "pelicula_id": "pelicula1",
+    "actor_id": "actor2",
+    "orden": 2
+  },
+  {
+    "_id": "participacion3",
+    "pelicula_id": "pelicula2",
+    "actor_id": "actor3",
+    "orden": 1
+  }
+]
