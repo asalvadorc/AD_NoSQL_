@@ -18,19 +18,20 @@ Empieza consultando documentos desde `mongosh`. Después traslada las operacione
 
 ## T8. Componentes con Spring y MongoDB
 
-Aplica la estructura de repositorios, servicios, DTO y controladores que ya utilizaste con Spring Data JPA. Practica primero con el catálogo de películas y después adapta el segundo ejercicio de MongoDB a una API REST.
+Aplica la estructura de repositorios, servicios, DTO y controladores que ya utilizaste con Spring Data JPA. Practica primero con el catálogo de películas y después adapta el segundo ejercicio de MongoDB a una aplicación con Thymeleaf y una API REST.
 
 | Orden | Apartado | Qué aprenderás |
 |:---:|---|---|
-| 1 | [Preparación del proyecto](spring-mongo/entorno.md) y [carga y modelo documental](spring-mongo/modelo.md) | Configurar la URI, importar el catálogo y mapear sus documentos a Kotlin. |
-| 2 | [Primera aplicación web](spring-mongo/primera_aplicacion.md) y [consultas y agregaciones](spring-mongo/consultas.md) | Exponer un listado JSON, añadir un filtro y comparar el recuento por género con `mongosh`. |
-| 3 | [Vistas y CRUD con formularios](spring-mongo/vistas.md) y [servicios, DTO y CRUD desde la API](spring-mongo/api.md) | Crear el catálogo web y compartir las operaciones de persistencia con la API. |
-| 4 | [Relaciones entre documentos](spring-mongo/relaciones.md) | Cargar las fichas del reparto y recuperar los nombres con `$lookup`. |
-| 5 | [Proyecto obligatorio](spring-mongo/proyecto.md) | Reutilizar las dos colecciones del segundo ejercicio, comprobar la consulta que las relaciona y documentar la ejecución. |
+| 1 | [Preparación](spring-mongo/entorno.md), [catálogo](spring-mongo/modelo.md), [anotaciones](spring-mongo/anotaciones.md) y [carga automática](spring-mongo/carga.md) | Cargar 11 películas al arrancar con CommandLineRunner y explicar el mapeo de identificadores, arrays y campos opcionales. |
+| 2 | [Primera aplicación](spring-mongo/primera_aplicacion.md), [consultas](spring-mongo/consultas.md) y [agregaciones](spring-mongo/agregaciones.md) | Obtener las fichas y contrastar el filtro y el resumen con `mongosh`. |
+| 3 | [Inserción y eliminación de documentos](spring-mongo/servicios.md) y [Actualización de documentos](spring-mongo/template.md) | Validar altas, insertar y eliminar documentos y modificar un campo con `@Update`. Comparar el resultado con `save()`. |
+| 4 | [Formularios](spring-mongo/vistas.md) y [API REST](spring-mongo/api.md) | Compartir el servicio y comprobar las escrituras y los errores. |
+| 5 | [Relaciones](spring-mongo/relaciones.md) | Comparar el reparto embebido con el obtenido mediante `$lookup`. |
+| 6 | [Proyecto obligatorio](spring-mongo/proyecto.md) | Adaptar el ejercicio 2, compartir el CRUD entre Thymeleaf y la API REST y comprobar las dos agregaciones del T7. |
 
 ### Comprobaciones durante el recorrido
 
 - Antes de añadir escrituras, comprueba que el listado JSON lee los documentos importados y que el resumen por género coincide con el de `mongosh`.
-- Antes de entregar el proyecto, prueba el CRUD, el filtro y la agregación. Incluye una petición con datos inválidos y una modificación sobre un identificador inexistente.
+- Antes de entregar el proyecto, prueba el CRUD y los filtros desde la web y la API, y verifica las dos agregaciones. Incluye una petición con datos inválidos y una modificación sobre un identificador inexistente.
 
 Consulta [RA y CE](RA_CE.md) para ver cómo se relacionan estos recorridos con el RA 5 y el RA 6.

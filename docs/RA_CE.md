@@ -5,7 +5,7 @@ hide:
 
 # Resultados de aprendizaje y criterios de evaluación
 
-El [T7. MongoDB](Introduccion.md) trabaja el **RA 5** mediante consultas y operaciones sobre documentos desde `mongosh` y Kotlin. El [T8. Componentes con Spring y MongoDB](spring-mongo/index.md) retoma esas operaciones y trabaja el **RA 6** al integrarlas en una API REST con Spring Boot. El proyecto final parte del segundo ejercicio de MongoDB.
+El [T7. MongoDB](Introduccion.md) trabaja el **RA 5** mediante consultas y operaciones sobre documentos desde `mongosh` y Kotlin. El [T8. Componentes con Spring y MongoDB](spring-mongo/intro.md) retoma esas operaciones y trabaja el **RA 6** al integrarlas en una aplicación Spring Boot con vistas Thymeleaf y API REST. El proyecto final parte del segundo ejercicio de MongoDB.
 
 ## RA 5. Desarrolla aplicaciones que gestionan la información almacenada en bases de datos documentales nativas evaluando y utilizando clases específicas
 
@@ -27,10 +27,10 @@ El T8 aplica a MongoDB la separación entre repositorio, servicio y controlador 
 
 | Letra | Criterio de evaluación | Tema | Contenido didáctico |
 |:---:|---|---|---|
-| a) | Se han valorado las ventajas e inconvenientes de utilizar programación orientada a componentes. | T8 · Servicios, DTO y CRUD desde la API | Reutilización y mantenimiento al separar responsabilidades. Coste de coordinar las capas y sus dependencias. |
+| a) | Se han valorado las ventajas e inconvenientes de utilizar programación orientada a componentes. | T8 · Inserción y eliminación de documentos, formularios y API REST | Reutilización y mantenimiento al separar responsabilidades. Coste de coordinar las capas y sus dependencias. |
 | b) | Se han identificado herramientas de desarrollo de componentes. | T8 · Preparación del proyecto | Spring Boot, Spring Web y Spring Data MongoDB. |
-| g) | Se han programado componentes que gestionan información almacenada en una base de datos documental nativa. | T8 · Consultas, CRUD y relaciones entre documentos | Mapeo de documentos, CRUD con `MongoRepository`, consultas y agregaciones, y actualizaciones parciales con `MongoTemplate`. |
-| h) | Se han probado y documentado los componentes desarrollados. | T8 · Proyecto obligatorio | Comprobación de la API con Postman o un fichero HTTP. Documentación del arranque y de la carga de datos. |
-| i) | Se han integrado los componentes desarrollados en aplicaciones. | T8 · Proyecto obligatorio | Integración de repositorios, servicios, DTO y controladores en una API REST con Spring Boot. |
+| g) | Se han programado componentes que gestionan información almacenada en una base de datos documental nativa. | T8 · Consultas, CRUD y relaciones entre documentos | Mapeo de documentos, CRUD con `MongoRepository`, consultas y agregaciones, y actualizaciones parciales con `@Update`. |
+| h) | Se han probado y documentado los componentes desarrollados. | T8 · Proyecto obligatorio | Pruebas de los formularios en el navegador y de la API con Postman o un fichero HTTP. Comprobación de la carga automática de ambos JSON y del reinicio sin duplicados. |
+| i) | Se han integrado los componentes desarrollados en aplicaciones. | T8 · Proyecto obligatorio | Integración de repositorios, servicios, DTO y controladores en una aplicación Spring Boot con vistas Thymeleaf y API REST. |
 
 Referencia de los resultados de aprendizaje y criterios. [Real Decreto 405/2023, módulo profesional Acceso a datos (0486)](https://www.boe.es/eli/es/rd/2023/05/29/405).

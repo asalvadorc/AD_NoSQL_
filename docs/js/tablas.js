@@ -7,7 +7,7 @@
 
     function prepararTablas() {
         document.querySelectorAll(".md-typeset table").forEach((tabla) => {
-            if (tabla.hasAttribute("data-tabla-legible") || tabla.closest(".image-pair-table")) return;
+            if (tabla.hasAttribute("data-tabla-legible") || tabla.closest(".image-pair-table, .tabla-postman")) return;
             const cabecera = tabla.tHead?.rows[0];
             if (!cabecera || Array.from(cabecera.cells).some((celda) => celda.colSpan !== 1)) return;
             const titulos = Array.from(cabecera.cells, (celda) => normalizar(celda.textContent));

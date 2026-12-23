@@ -1,33 +1,22 @@
-# Carga de datos y modelo documental
+---
+hide:
+  - toc
+---
 
-Trabajaremos con una base de datos local de prácticas llamada `peliculas_spring`. Descarga el [archivo de películas del tema anterior](../mongo/peliculas.json) e impórtalo desde el directorio donde lo guardaste. Ejecuta la importación una vez sobre una colección vacía. `mongoimport` forma parte de MongoDB Database Tools.
+# Preparación del catálogo
 
-Si ya importaste una versión anterior del catálogo, elige una base de datos para las prácticas nueva y utiliza ese mismo nombre en el comando de importación y en la URI de Spring. Así todos los documentos tendrán los nombres de campo actuales.
+Descarga [peliculas.json](../mongo/peliculas.json) y guárdalo en **src/main/resources**, junto a **application.properties**. Al incluir el archivo en el proyecto, Spring podrá leerlo tanto desde IntelliJ como desde la aplicación empaquetada.
 
-```bash
-mongoimport --uri mongodb://localhost:27017/peliculas_spring --collection peliculas --jsonArray --file peliculas.json
+Abre el fichero en IntelliJ. Encontrarás un array con **11 películas**. Fíjate en estos campos de la primera ficha.
+
+```json
+{
+  "titulo": "La chica terrible",
+  "anio": 1990,
+  "actores": ["Lena Stolze", "Hans-Reinhard Müller", "Monika Baumgartner"]
+}
 ```
 
-## Mapear un documento
+Cada objeto del array se guardará como un documento de la colección **peliculas**. Primero definiremos la clase Kotlin que representa una película. Después programaremos la [carga automática](carga.md) para que baste con ejecutar **Run** en IntelliJ.
 
-Crea `Pelicula.kt`. Los nombres de las propiedades Kotlin coinciden con los campos del catálogo. Algunas películas carecen de título original o de reparto.
-
-```kotlin
-import org.springframework.data.annotation.Id
-import org.springframework.data.mongodb.core.mapping.Document
-
-@Document(collection = "peliculas")
-data class Pelicula(
-    @Id val id: String? = null,
-    val titulo: String,
-    val tituloOriginal: String? = null,
-    val director: String,
-    val genero: String,
-    val duracion: Int,
-    val anio: Int,
-    val actores: List<String> = emptyList(),
-    val sinopsis: String? = null
-)
-```
-
-`@Id` vincula la propiedad `id` al campo `_id`. Los documentos importados tienen un `ObjectId`, que en Kotlin manejaremos como texto. En un alta se deja el identificador a `null` para que se genere al insertar. [Mapeo de documentos en Spring Data MongoDB](https://docs.spring.io/spring-data/mongodb/reference/mongodb/mapping/mapping.html).
+Si ya tienes el catálogo en **peliculas_spring**, puedes seguir con esos datos. La aplicación comprobará si la colección está vacía antes de insertar.
